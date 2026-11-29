@@ -1,0 +1,745 @@
+/* ============================================================
+   IEEE SB VJEC — host anchoring, opened-chapter overlay and
+   detail panel styles for the Cratewhirl package.
+   ============================================================ */
+
+/* The host pins the overlay and gives the vendored region a definite
+   height (its root is height:100%). */
+.chapter-whirl-host {
+  position: relative;
+  background: #fff;
+  height: min(86vh, 850px);
+}
+
+@media (max-width: 759px) {
+  .chapter-whirl-host { height: min(64vh, 600px); }
+}
+
+/* ============================================================
+   Opened chapter view — fly + flip + slide choreography.
+
+   OPEN:
+     1. A card (front face = chapter logo) flies from the ring
+        position toward the screen, growing as it approaches.
+     2. Mid-flight the card flips (Y-axis), revealing the back face
+        which holds the text detail panel.
+     3. After the flip, the logo image slides in from the left to
+        its resting spot on the right.
+
+   CLOSE = exact reverse: logo slides back out left, card flips
+   back, flies back to the ring position, then is removed.
+
+   Per-open CSS vars (set from the clicked card's screen pos):
+     --origin-x / --origin-y : card start centre (% of host)
+     --origin-size           : card start size (% of host min-dim)
+   ============================================================ */
+.chapter-whirl__view {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  --origin-x: 50%;
+  --origin-y: 50%;
+  --origin-size: 120px;
+  /* perspective on the container so the card flip reads as 3D */
+  perspective: 1400px;
+  pointer-events: none;
+  /* backdrop fades in on open, out on close */
+  background: rgb(255 255 255 / 0);
+  -webkit-backdrop-filter: blur(0) saturate(1);
+  backdrop-filter: blur(0) saturate(1);
+  transition: background 0.4s ease, -webkit-backdrop-filter 0.4s ease, backdrop-filter 0.4s ease;
+}
+.chapter-whirl__view.is-open {
+  pointer-events: auto;
+  background: rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: blur(7px) saturate(1.05);
+  backdrop-filter: blur(7px) saturate(1.05);
+}
+.chapter-whirl__view.is-closing {
+  pointer-events: none;
+  background: rgb(255 255 255 / 0);
+  -webkit-backdrop-filter: blur(0) saturate(1);
+  backdrop-filter: blur(0) saturate(1);
+}
+
+/* ---- The flying card (front = logo, back = detail panel) ---- */
+.chapter-whirl__card3d {
+  position: absolute;
+  /* Start at the ring card's position and size. */
+  left: var(--origin-x);
+  top: var(--origin-y);
+  width: var(--origin-size);
+  height: var(--origin-size);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateY(0deg);
+  transform-origin: center center;
+}
+.chapter-whirl__view.is-open .chapter-whirl__card3d {
+  /* Card settles to a full-size panel covering the host, flipped to
+     show its back face (the detail panel). */
+  animation: cw-card-flyflip-open 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.chapter-whirl__view.is-closing .chapter-whirl__card3d {
+  /* Explicit close keyframes — never `animation-direction: reverse`, whose
+     inverted easing makes the card crawl then snap. The card shrinks,
+     flips back, flies home to the ring's CURRENT card position (--origin-*
+     is refreshed from live state at close time) and fades out as it lands,
+     so the element removal is never visible. */
+  animation: cw-card-flyflip-close 0.85s cubic-bezier(0.64, 0, 0.78, 0) both;
+}
+
+@keyframes cw-card-flyflip-open {
+  0% {
+    left: var(--origin-x);
+    top: var(--origin-y);
+    width: var(--origin-size);
+    height: var(--origin-size);
+    transform: translate(-50%, -50%) rotateY(0deg);
+    opacity: 1;
+  }
+  35% {
+    /* Card has grown and reached centre — still showing front (logo). */
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 80%;
+    transform: translate(-50%, -50%) rotateY(0deg);
+    opacity: 1;
+  }
+  50% {
+    /* Mid-flip — card edge-on, briefly dimmed. */
+    transform: translate(-50%, -50%) rotateY(90deg);
+    opacity: 0.4;
+  }
+  65% {
+    /* Flip just completed — back face now visible, still at the 60% size. */
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 80%;
+    transform: translate(-50%, -50%) rotateY(180deg);
+    opacity: 1;
+  }
+  100% {
+    /* Settled: full-size panel covering the host, back face showing. */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: translate(0, 0) rotateY(180deg);
+    opacity: 1;
+  }
+}
+
+/* Close: the exact mirror of the open keyframes, written explicitly (not
+   via `reverse`) so the easing stays under control. Ends at opacity 0 right
+   where the ring card sits. */
+@keyframes cw-card-flyflip-close {
+  0% {
+    /* Still the settled open state. */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: translate(0, 0) rotateY(180deg);
+    opacity: 1;
+  }
+  35% {
+    /* Shrunk to the mid size, still showing the back face (text). */
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 80%;
+    transform: translate(-50%, -50%) rotateY(180deg);
+    opacity: 1;
+  }
+  50% {
+    /* Mid-flip back — edge-on, briefly dimmed. */
+    transform: translate(-50%, -50%) rotateY(90deg);
+    opacity: 0.4;
+  }
+  65% {
+    /* Flip completed — front face (logo) showing again. */
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 80%;
+    transform: translate(-50%, -50%) rotateY(0deg);
+    opacity: 1;
+  }
+  100% {
+    /* Landed where the ring card is now, dissolved back into the ring. */
+    left: var(--origin-x);
+    top: var(--origin-y);
+    width: var(--origin-size);
+    height: var(--origin-size);
+    transform: translate(-50%, -50%) rotateY(0deg);
+    opacity: 0;
+  }
+}
+
+/* ---- Card faces ----
+   We don't rely on backface-visibility (it's unreliable in Chrome when
+   the parent animates left/top/width). Instead, each face has its own
+   animation that fades it in/out around the flip midpoint. */
+.chapter-whirl__card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 70px -28px rgb(24 24 27 / 0.4);
+}
+/* Front face = the chapter logo image (matches the ring card). Fades out
+   at the flip midpoint, stays hidden after. */
+.chapter-whirl__card-front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+.chapter-whirl__view.is-open .chapter-whirl__card-front {
+  animation: cw-face-front 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.chapter-whirl__view.is-closing .chapter-whirl__card-front {
+  animation: cw-face-front-close 0.85s ease both;
+}
+@keyframes cw-face-front {
+  0% { opacity: 1; }
+  45% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes cw-face-front-close {
+  /* Mirror of the open fade: front fades IN at the flip-back midpoint. */
+  0% { opacity: 0; }
+  45% { opacity: 0; }
+  52% { opacity: 1; }
+  100% { opacity: 1; }
+}
+.chapter-whirl__card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+/* Back face = the detail panel (text). Fades in at the flip midpoint. */
+.chapter-whirl__card-back {
+  transform: rotateY(180deg);
+  display: block;
+  opacity: 0;
+}
+.chapter-whirl__view.is-open .chapter-whirl__card-back {
+  animation: cw-face-back 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.chapter-whirl__view.is-closing .chapter-whirl__card-back {
+  animation: cw-face-back-close 0.85s ease both;
+}
+@keyframes cw-face-back {
+  0% { opacity: 0; }
+  45% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes cw-face-back-close {
+  /* Mirror of the open fade: back face (text) fades OUT at the flip-back
+     midpoint. */
+  0% { opacity: 1; }
+  45% { opacity: 1; }
+  52% { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* The detail panel content fills the back face. */
+.chapter-whirl__card-back .chapter-whirl__detail-body {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  opacity: 1;
+  border: none;
+  box-shadow: none;
+  background: #fff;
+  border-radius: 0;
+  transform: none;
+  transition: none;
+  padding: 28px 32px 24px;
+}
+/* When the card is full-size (settled open), the detail panel sits on the
+   left half — the logo occupies the right. */
+.chapter-whirl__view.is-open .chapter-whirl__card-back .chapter-whirl__detail-body,
+.chapter-whirl__view.is-closing .chapter-whirl__card-back .chapter-whirl__detail-body {
+  position: absolute;
+  left: 4vw;
+  top: 64px;
+  bottom: 20px;
+  width: min(460px, 40vw);
+  border: 1px solid #e9e9ec;
+  border-radius: 0;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow: 0 26px 60px -28px rgb(24 24 27 / 0.4);
+}
+
+/* ---- The logo that slides in from the left after the flip ---- */
+.chapter-whirl__logo {
+  position: absolute;
+  z-index: 2;
+  right: 6vw;
+  top: 50%;
+  margin: 0;
+  width: min(34vw, 400px);
+  padding: 22px;
+  border: 1px solid #e9e9ec;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 30px 70px -30px rgb(24 24 27 / 0.35);
+  /* Hidden until the flip completes, then slides in from the left. */
+  opacity: 0;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: none;
+}
+.chapter-whirl__view.is-open .chapter-whirl__logo {
+  animation: cw-logo-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+  pointer-events: auto;
+}
+.chapter-whirl__view.is-closing .chapter-whirl__logo {
+  /* Logo exits FIRST (no delay) — the mirror of its delayed slide-in. */
+  animation: cw-logo-slide-out 0.35s cubic-bezier(0.64, 0, 0.78, 0) both;
+  pointer-events: none;
+}
+@keyframes cw-logo-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-120%) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+}
+@keyframes cw-logo-slide-out {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-120%) scale(0.7);
+  }
+}
+.chapter-whirl__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* ---- Back button ---- */
+.chapter-whirl__back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  padding: 9px 16px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #fff;
+  color: #27272a;
+  font: 500 13px/1.3 Arial, 'Helvetica Neue', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgb(24 24 27 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+.chapter-whirl__view.is-open .chapter-whirl__back {
+  animation: cw-back-in 0.3s ease 0.6s both;
+  pointer-events: auto;
+}
+.chapter-whirl__view.is-closing .chapter-whirl__back {
+  animation: cw-back-out 0.15s ease both;
+  pointer-events: none;
+}
+@keyframes cw-back-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cw-back-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+.chapter-whirl__back:hover { border-color: #d4d4d8; }
+.chapter-whirl__back:focus-visible { outline: 2px solid #63636b; outline-offset: 2px; }
+
+/* ---- The detail text panel (now lives inside the card back face) ---- */
+.chapter-whirl__detail-body {
+  position: absolute;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px 26px 18px;
+  color: #27272a;
+  font-family: Arial, 'Helvetica Neue', sans-serif;
+  text-align: left;
+}
+.chapter-whirl__detail-body::-webkit-scrollbar { width: 6px; }
+.chapter-whirl__detail-body::-webkit-scrollbar-track { background: transparent; }
+.chapter-whirl__detail-body::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 999px;
+}
+.chapter-whirl__detail-body { scrollbar-width: thin; scrollbar-color: #d4d4d8 transparent; }
+
+/* ============================================================
+   Easter egg — IEEE SB logo constellation overlay
+   ============================================================ */
+.chapter-whirl__constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* above the Cratewhirl canvas, below the chip (z=4) and view (z=3) */
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Easter egg chip ---- */
+.chapter-whirl__egg {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: #fff;
+  color: #3f3f46;
+  font: 600 12px/1.4 Arial, 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 16px 40px -18px rgb(24 24 27 / 0.4);
+  animation: chapter-whirl-egg-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  pointer-events: none;
+}
+.chapter-whirl__egg.is-out {
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+@keyframes chapter-whirl-egg-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ============================================================
+   Panel content (shared with the old reel/ionosphere styling)
+   ============================================================ */
+.fcr-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fcr-abbr {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--accent, #00629b);
+  background: color-mix(in srgb, var(--accent, #00629b) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent, #00629b) 32%, white);
+}
+.fcr-abbr::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, #00629b);
+}
+.fcr-branch {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717a;
+  font-weight: 600;
+}
+
+.fcr-title {
+  margin: 0 0 10px;
+  font-family: Arial, 'Helvetica Neue', sans-serif;
+  font-size: 27px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #18181b;
+}
+
+.fcr-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: #52525b;
+}
+
+.fcr-team-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #e9e9ec;
+  margin-bottom: 10px;
+}
+.fcr-team-head > span:first-child {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #3f3f46;
+}
+.fcr-count {
+  font-size: 11px;
+  color: #71717a;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.fcr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.fcr-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 0;
+}
+.fcr-member:hover { background: #f6f6f7; }
+
+.fcr-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f2;
+  border: 1px solid #e4e4e7;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #71717a;
+}
+.fcr-member.is-advisor .fcr-avatar {
+  border-color: color-mix(in srgb, var(--accent, #00629b) 55%, white);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #00629b) 18%, transparent);
+}
+.fcr-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+.fcr-avatar.is-initials {
+  background: color-mix(in srgb, var(--accent, #00629b) 9%, white);
+  color: var(--accent, #00629b);
+}
+
+.fcr-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fcr-who strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #27272a;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.fcr-who em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  font-weight: 600;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fcr-member.is-advisor .fcr-who em {
+  color: var(--accent, #00629b);
+}
+
+.fcr-hint {
+  margin-top: 14px;
+  font: 400 10.5px/1.5 Arial, 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+/* ---- Narrow screens: full-screen sheet, no 3D flip ---- */
+@media (max-width: 759px) {
+  /* The opened view escapes the small gallery host and covers the whole
+     viewport: the society logo at the top, the description + committee as a
+     bottom sheet. Tapping the empty area (the view itself) closes it, the
+     same as the Back button. */
+  .chapter-whirl__view {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    perspective: none;
+  }
+  /* The card3d fills the whole viewport; it exists only to carry the zoom
+     choreography (grow out of the tapped ring card, shrink back into it)
+     and to hold the detail sheet. --origin-px/--origin-py are viewport
+     coordinates of the tapped card, set at open/close time. */
+  .chapter-whirl__card3d {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform-origin: var(--origin-px, 50vw) var(--origin-py, 50vh);
+    pointer-events: none;
+    animation: cw-sheet-zoom-open 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .chapter-whirl__view.is-closing .chapter-whirl__card3d {
+    animation: cw-sheet-zoom-close 0.32s cubic-bezier(0.64, 0, 0.78, 0) both !important;
+  }
+  @keyframes cw-sheet-zoom-open {
+    0% { opacity: 0; transform: scale(0.55); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes cw-sheet-zoom-close {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.55); }
+  }
+  .chapter-whirl__card-front { display: none; }
+  .chapter-whirl__view.is-open .chapter-whirl__card-front,
+  .chapter-whirl__view.is-closing .chapter-whirl__card-front { animation: none !important; }
+  .chapter-whirl__card-face { border-radius: 0; box-shadow: none; overflow: visible; }
+  .chapter-whirl__card-back {
+    transform: none;
+    opacity: 1;
+    animation: none !important;
+    background: transparent;
+  }
+
+  /* ---- The society logo card, up top under the Back button ---- */
+  .chapter-whirl__logo {
+    top: 58px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    transform: none;
+    padding: 14px;
+    border-radius: 0;
+  }
+  .chapter-whirl__view.is-open .chapter-whirl__logo {
+    animation: cw-logo-rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    /* The logo is decorative on mobile; taps on it fall through to the view
+       so "tap anywhere outside the sheet to close" works. */
+    pointer-events: none;
+  }
+  .chapter-whirl__view.is-closing .chapter-whirl__logo {
+    animation: cw-logo-fade-out 0.2s ease both;
+    pointer-events: none;
+  }
+  @keyframes cw-logo-rise-in {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cw-logo-fade-out {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(12px); }
+  }
+  .chapter-whirl__logo img { max-height: 26vh; }
+
+  /* The Back button appears together with the sheet. */
+  .chapter-whirl__view.is-open .chapter-whirl__back {
+    animation: cw-back-in 0.25s ease 0.15s both;
+    pointer-events: auto;
+  }
+
+  /* ---- The description sheet: everything between the logo and the
+     bottom edge. All three selector weights are listed so the mobile
+     geometry beats the desktop open/close-state rules. ---- */
+  .chapter-whirl__card-back .chapter-whirl__detail-body,
+  .chapter-whirl__view.is-open .chapter-whirl__card-back .chapter-whirl__detail-body,
+  .chapter-whirl__view.is-closing .chapter-whirl__card-back .chapter-whirl__detail-body {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: calc(58px + 26vh + 34px);
+    bottom: 16px;
+    width: auto;
+    height: auto;
+    max-height: none;
+    padding: 20px 20px 16px;
+    border: 1px solid #e9e9ec;
+    border-radius: 0;
+    background: rgb(255 255 255 / 0.97);
+    box-shadow: 0 26px 60px -28px rgb(24 24 27 / 0.4);
+    pointer-events: auto;
+    transform: none;
+    opacity: 1;
+  }
+  .fcr-title { font-size: 19px; }
+  .fcr-desc { font-size: 12.5px; }
+  .fcr-branch { display: none; }
+  .chapter-whirl__egg { bottom: 12px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-whirl__view,
+  .chapter-whirl__logo,
+  .chapter-whirl__detail-body,
+  .chapter-whirl__card3d,
+  .chapter-whirl__card-front,
+  .chapter-whirl__card-back,
+  .chapter-whirl__back,
+  .chapter-whirl__egg { transition: none !important; animation: none !important; }
+  /* Skip the fly+flip; show the panel directly. */
+  .chapter-whirl__view { background: rgb(255 255 255 / 0.74) !important; pointer-events: auto; }
+  .chapter-whirl__card3d {
+    left: 0 !important; top: 0 !important;
+    width: 100% !important; height: 100% !important;
+    transform: translate(0, 0) rotateY(180deg) !important;
+  }
+  .chapter-whirl__card-front { opacity: 0 !important; }
+  .chapter-whirl__card-back { opacity: 1 !important; transform: rotateY(180deg) !important; }
+  .chapter-whirl__logo { opacity: 1 !important; transform: translateY(-50%) !important; }
+  .chapter-whirl__back { opacity: 1 !important; }
+  .chapter-whirl__detail-body { opacity: 1 !important; }
+  /* No animation means no fade-out, so close removes the overlay instantly
+     instead of letting it sit visible for the close timeout. */
+  .chapter-whirl__view.is-closing { display: none !important; }
+}
+
+/* Narrow screens + reduced motion: the block above hard-codes the desktop
+   poses (a rotated card, a vertically centered logo), so re-assert the
+   mobile full-screen sheet layout after it — otherwise the description
+   sheet would render mirrored or shifted. */
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  .chapter-whirl__view { position: fixed !important; inset: 0 !important; z-index: 60 !important; }
+  .chapter-whirl__card3d { transform: none !important; }
+  .chapter-whirl__card-back { transform: none !important; }
+  .chapter-whirl__logo { transform: none !important; }
+}

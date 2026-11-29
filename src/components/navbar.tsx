@@ -14,17 +14,17 @@ export function Navbar() {
   };
 
   const navItems = [
-    { name: "Home", link: "#home", icon: <Home className="h-4 w-4" /> },
-    { name: "Chapters", link: "#", icon: <Layers className="h-4 w-4" />, onClick: comingSoon("Chapters") },
-    { name: "Events", link: "#", icon: <CalendarDays className="h-4 w-4" />, onClick: comingSoon("Events") },
-    { name: "Societies", link: "#", icon: <Users className="h-4 w-4" />, onClick: comingSoon("Societies") },
-    { name: "Contact", link: "#", icon: <Mail className="h-4 w-4" />, onClick: comingSoon("Contact") },
+    { name: "Home", link: "#home", icon: <Home /> },
+    { name: "Chapters", link: "#chapters", icon: <Layers /> },
+    { name: "Events", link: "#", icon: <CalendarDays />, onClick: comingSoon("Events") },
+    { name: "Societies", link: "#", icon: <Users />, onClick: comingSoon("Societies") },
+    { name: "Contact", link: "#", icon: <Mail />, onClick: comingSoon("Contact") },
   ];
 
   return (
     <FloatingNav
       navItems={navItems}
-      className="top-4 border border-black/10 bg-white/90 shadow-md shadow-black/10 backdrop-blur-md"
+      className="top-[clamp(10px,2.2vh,26px)]"
     />
   );
 }
