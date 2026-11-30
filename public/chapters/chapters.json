@@ -1,0 +1,593 @@
+[
+  {
+    "id": "cs",
+    "name": "IEEE CS",
+    "description": "The IEEE Computer Society is the world’s leading community of computing professionals and students dedicated to advancing computer science and technology through innovation, research, and collaboration. Through workshops, technical events, and knowledge-sharing initiatives, it empowers members to develop practical skills and stay updated with emerging technologies.",
+    "team": [
+      {
+        "name": "DIVYA K VINOD",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cs-01.jpeg"
+      },
+      {
+        "name": "SISNA P",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cs-02.jpeg"
+      },
+      {
+        "name": "ROHN ROY",
+        "role": "CHAIRPERSON",
+        "image": "/chapters/people/cs-03.jpeg"
+      },
+      {
+        "name": "ABDUL BASITH PV",
+        "role": "VICE CHAIRPERSON",
+        "image": "/chapters/people/cs-04.jpeg"
+      },
+      {
+        "name": "SANIKA K",
+        "role": "SECRETARY",
+        "image": "/chapters/people/cs-05.jpeg"
+      },
+      {
+        "name": "SHIVA KESAV V",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/cs-06.jpeg"
+      },
+      {
+        "name": "VAISHNAVI SASI",
+        "role": "TREASURER",
+        "image": "/chapters/people/cs-07.jpeg"
+      },
+      {
+        "name": "ELSITTA BINU",
+        "role": "WIC",
+        "image": "/chapters/people/cs-08.jpeg"
+      },
+      {
+        "name": "AASISH KRISHNA",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/cs-09.jpeg"
+      },
+      {
+        "name": "SREEHARSH EK",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/cs-10.jpeg"
+      },
+      {
+        "name": "LEO DEEPAK SHIBU KAITHAKKAL",
+        "role": "WEBMASTER",
+        "image": "/chapters/people/cs-11.jpeg"
+      },
+      {
+        "name": "VISMAYA ARUN",
+        "role": "WEBMASTER",
+        "image": "/chapters/people/cs-12.jpeg"
+      },
+      {
+        "name": "IRINE ROSE SAJI",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/cs-13.jpeg"
+      },
+      {
+        "name": "MILAN BIJU",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/cs-14.jpeg"
+      }
+    ],
+    "logo": "/chapters/cs.jpeg",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#cs"
+  },
+  {
+    "id": "cis",
+    "name": "IEEE CIS",
+    "description": "The IEEE Computational Intelligence Society (CIS) focuses on advancing intelligent systems inspired by nature and human intelligence. It covers areas such as artificial intelligence, neural networks, machine learning, fuzzy systems, and evolutionary computation. Through workshops, technical sessions, and collaborative projects, CIS encourages students to explore intelligent technologies and develop innovative solutions to real-world problems.",
+    "team": [
+      {
+        "name": "Dr. Manoj V Thomas",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cis-01.jpeg"
+      },
+      {
+        "name": "Vijina Vijayan",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cis-02.jpeg"
+      },
+      {
+        "name": "Anupama P M",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cis-03.jpeg"
+      },
+      {
+        "name": "Leo Mathew Roy",
+        "role": "CHAIR",
+        "image": "/chapters/people/cis-04.jpeg"
+      },
+      {
+        "name": "Adonna Merin Regi",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/cis-05.jpeg"
+      },
+      {
+        "name": "Abhiram MS",
+        "role": "SECRETARY",
+        "image": "/chapters/people/cis-06.jpeg"
+      },
+      {
+        "name": "Keerthana Nishanth",
+        "role": "TREASURER",
+        "image": "/chapters/people/cis-07.jpeg"
+      },
+      {
+        "name": "Aswin Asok KV",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/cis-08.jpeg"
+      },
+      {
+        "name": "Josin Joseph",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/cis-09.jpeg"
+      },
+      {
+        "name": "Samanway TK",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/cis-10.jpeg"
+      },
+      {
+        "name": "Jishnu Raj M",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/cis-11.jpeg"
+      },
+      {
+        "name": "Alan Antony",
+        "role": "MEMBERSHIP DEVELOPMENT COORDINATOR",
+        "image": "/chapters/people/cis-12.jpeg"
+      },
+      {
+        "name": "Abhinav I",
+        "role": "DESIGN LEAD",
+        "image": "/chapters/people/cis-13.jpeg"
+      },
+      {
+        "name": "Sanju Santy",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/cis-14.jpeg"
+      },
+      {
+        "name": "Alanta Jose",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/cis-15.jpeg"
+      },
+      {
+        "name": "Tessa Mariya",
+        "role": "CONTENT LEAD",
+        "image": "/chapters/people/cis-16.jpeg"
+      },
+      {
+        "name": "Ardra AS",
+        "role": "DOCUMENTATION TEAM",
+        "image": "/chapters/people/cis-17.jpeg"
+      },
+      {
+        "name": "Anusree A Kumar",
+        "role": "DOCUMENTATION TEAM",
+        "image": "/chapters/people/cis-18.jpeg"
+      },
+      {
+        "name": "Jishnu Sabu",
+        "role": "VIDEO EDITOR",
+        "image": "/chapters/people/cis-19.jpeg"
+      },
+      {
+        "name": "Jithin Jaison",
+        "role": "VIDEO EDITOR",
+        "image": "/chapters/people/cis-20.jpeg"
+      }
+    ],
+    "logo": "/chapters/cis.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#cis"
+  },
+  {
+    "id": "wie",
+    "name": "IEEE WIE",
+    "description": "IEEE Women in Engineering (WIE) is a global network dedicated to supporting and empowering women in engineering and technology. It aims to promote diversity, leadership, and professional growth within the engineering community. Through workshops, mentorship programs, and collaborative initiatives, WIE encourages students to develop technical skills, build confidence, and create opportunities for women to excel in STEM fields.",
+    "team": [
+      {
+        "name": "Tinu Francis",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/wie-01.jpeg"
+      },
+      {
+        "name": "Sreelakshmi M M",
+        "role": "CHAIR",
+        "image": "/chapters/people/wie-02.jpeg"
+      },
+      {
+        "name": "Saniya Joseph",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/wie-03.jpeg"
+      },
+      {
+        "name": "Sandra Nambiar",
+        "role": "SECRETARY",
+        "image": "/chapters/people/wie-04.jpeg"
+      },
+      {
+        "name": "Athulya K",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/wie-05.jpeg"
+      },
+      {
+        "name": "Elsitta Binu",
+        "role": "TREASURER",
+        "image": "/chapters/people/wie-06.jpeg"
+      },
+      {
+        "name": "Jeni Benoy",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/wie-07.jpeg"
+      },
+      {
+        "name": "Anshwaramol P",
+        "role": "DESIGN LEAD",
+        "image": "/chapters/people/wie-08.jpeg"
+      },
+      {
+        "name": "Joshna Mary Joyan",
+        "role": "WEB MASTER",
+        "image": "/chapters/people/wie-09.jpeg"
+      },
+      {
+        "name": "Vismaya Pradeep O",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/wie-10.jpeg"
+      },
+      {
+        "name": "Neha R Bineesh",
+        "role": "CONTENT WRITER",
+        "image": "/chapters/people/wie-11.jpeg"
+      }
+    ],
+    "logo": "/chapters/wie.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#wie"
+  },
+  {
+    "id": "ras",
+    "name": "IEEE RAS",
+    "description": "The IEEE Robotics and Automation Society (RAS) focuses on advancing robotics, automation, and intelligent systems that transform industries and everyday life. It promotes innovation in areas such as robotics, artificial intelligence, autonomous systems, and smart technologies. Through workshops, hands-on projects, and technical events, RAS provides students with opportunities to explore robotics technologies and develop practical skills in automation and intelligent systems.",
+    "team": [
+      {
+        "name": "Dr. Christopher Ezhil Singh",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/ras-01.jpeg"
+      },
+      {
+        "name": "RINU BENNY",
+        "role": "CHAIR",
+        "image": "/chapters/people/ras-02.jpeg"
+      },
+      {
+        "name": "ARJUN P R",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/ras-03.jpeg"
+      },
+      {
+        "name": "SREENANDH RAJESH",
+        "role": "SECRETARY",
+        "image": "/chapters/people/ras-04.jpeg"
+      },
+      {
+        "name": "CHANDANA T KURIAN",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/ras-05.jpeg"
+      },
+      {
+        "name": "KIRAN JIMMY",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/ras-06.jpeg"
+      },
+      {
+        "name": "ABHINAV SHIBU",
+        "role": "TREASURER",
+        "image": "/chapters/people/ras-07.jpeg"
+      },
+      {
+        "name": "ABIN AUGUSTINE",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/ras-08.jpeg"
+      },
+      {
+        "name": "SIDHESH K",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/ras-09.jpeg"
+      },
+      {
+        "name": "AVINASH E",
+        "role": "DESIGN HEAD",
+        "image": "/chapters/people/ras-10.jpeg"
+      },
+      {
+        "name": "ADITYA N",
+        "role": "CONTENT LEAD",
+        "image": "/chapters/people/ras-11.jpeg"
+      },
+      {
+        "name": "ALBIN SEBASTIAN THOMAS",
+        "role": "CONTENT LEAD",
+        "image": "/chapters/people/ras-12.jpeg"
+      },
+      {
+        "name": "ABDUL WADOOD",
+        "role": "WEB LEAD",
+        "image": "/chapters/people/ras-13.jpeg"
+      },
+      {
+        "name": "ABHIRAGH P",
+        "role": "MDC",
+        "image": "/chapters/people/ras-14.jpeg"
+      },
+      {
+        "name": "RON JOEL REGY",
+        "role": "LINK REPRESENTATIVE",
+        "image": "/chapters/people/ras-15.jpeg"
+      },
+      {
+        "name": "SIVAPRASAD K",
+        "role": "DOCUMENTATION",
+        "image": "/chapters/people/ras-16.jpeg"
+      },
+      {
+        "name": "JOSHA MANOJ K",
+        "role": "SOCIAL MEDIA MANAGER",
+        "image": "/chapters/people/ras-17.jpeg"
+      },
+      {
+        "name": "ABHISHEK P NAIR",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/ras-18.jpeg"
+      },
+      {
+        "name": "DIYA RAJU",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/ras-19.jpeg"
+      },
+      {
+        "name": "ETHAN THOMAS BINU",
+        "role": "VIDEO EDITOR",
+        "image": "/chapters/people/ras-20.jpeg"
+      },
+      {
+        "name": "JOMIT JOSEPH",
+        "role": "VIDEO EDITOR",
+        "image": "/chapters/people/ras-21.jpeg"
+      }
+    ],
+    "logo": "/chapters/ras.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#ras"
+  },
+  {
+    "id": "pels",
+    "name": "IEEE PELS",
+    "description": "The IEEE Power Electronics Society (PELS) is a global community dedicated to advancing power electronics technology and its applications. It promotes innovation in areas such as energy conversion, renewable energy systems, and efficient power management. Through workshops, technical talks, and collaborative initiatives, PELS empowers students to explore modern power electronics technologies and develop practical skills relevant to the evolving energy and electronics industry.",
+    "team": [
+      {
+        "name": "Athulya A P",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/pels-01.jpeg"
+      },
+      {
+        "name": "Swejith",
+        "role": "CHAIRMAN",
+        "image": "/chapters/people/pels-02.jpeg"
+      },
+      {
+        "name": "Rohith Sajeev",
+        "role": "VICE CHAIRMAN",
+        "image": "/chapters/people/pels-03.jpeg"
+      },
+      {
+        "name": "Sreenandha T V",
+        "role": "SECRETARY",
+        "image": "/chapters/people/pels-04.jpeg"
+      },
+      {
+        "name": "Sreehari S",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/pels-05.jpeg"
+      },
+      {
+        "name": "Joel Sebastian",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/pels-06.jpeg"
+      },
+      {
+        "name": "Niranjana Nishaj",
+        "role": "DESIGN LEAD",
+        "image": "/chapters/people/pels-07.jpeg"
+      }
+    ],
+    "logo": "/chapters/pels.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#pels"
+  },
+  {
+    "id": "pes",
+    "name": "IEEE PES",
+    "description": "The IEEE Power & Energy Society (PES) provides the world's largest forum for sharing the latest in technological developments in the electric power industry, for developing standards that guide the development and construction of equipment and systems, and for educating members of the industry and the general public.",
+    "team": [
+      {
+        "name": "Tintu George",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/pes-01.jpeg"
+      },
+      {
+        "name": "Ashwin Robinson",
+        "role": "CHAIR",
+        "image": "/chapters/people/pes-02.jpeg"
+      },
+      {
+        "name": "Manu Joseph Jomy",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/pes-03.jpeg"
+      },
+      {
+        "name": "Merlin Mathew",
+        "role": "SECRETARY",
+        "image": "/chapters/people/pes-04.jpeg"
+      },
+      {
+        "name": "Arja P",
+        "role": "JOINT SECRETARY",
+        "image": "/chapters/people/pes-05.jpeg"
+      },
+      {
+        "name": "Stebin Sanil",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/pes-06.jpeg"
+      },
+      {
+        "name": "Anns Maria Vinoj",
+        "role": "DESIGN LEAD",
+        "image": "/chapters/people/pes-07.jpeg"
+      },
+      {
+        "name": "Sayooj M",
+        "role": "TREASURER",
+        "image": "/chapters/people/pes-08.jpeg"
+      }
+    ],
+    "logo": "/chapters/pes.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#pes"
+  },
+  {
+    "id": "ias",
+    "name": "IEEE IAS",
+    "description": "The IEEE Industry Applications Society (IAS) focuses on the advancement and practical application of electrical and electronic systems in industry. It brings together students and professionals to explore technologies used in industrial automation, energy systems, and electrical infrastructure. Through workshops, technical sessions, and industry-oriented initiatives, IAS helps members develop practical knowledge and skills while connecting them with real-world engineering applications.",
+    "team": [
+      {
+        "name": "Shelma George",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/ias-01.jpeg"
+      },
+      {
+        "name": "Ajith Mathew",
+        "role": "CHAIR",
+        "image": "/chapters/people/ias-02.jpeg"
+      },
+      {
+        "name": "Krishna T Sudeesh",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/ias-03.jpeg"
+      },
+      {
+        "name": "KT Fahima",
+        "role": "SECRETARY",
+        "image": "/chapters/people/ias-04.jpeg"
+      },
+      {
+        "name": "Roshintha Rojesh",
+        "role": "TREASURER",
+        "image": "/chapters/people/ias-05.jpeg"
+      }
+    ],
+    "logo": "/chapters/ias.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#ias"
+  },
+  {
+    "id": "cass",
+    "name": "IEEE CASS",
+    "description": "The IEEE Circuits and Systems Society (CASS) focuses on advancing the theory, analysis, design, and practical implementation of circuits and systems. It plays a key role in areas such as signal processing, electronics, communication systems, and integrated circuit design. Through workshops, technical talks, and collaborative projects, CASS encourages students to explore innovative technologies and develop strong foundations in electronic and computational systems.",
+    "team": [
+      {
+        "name": "Dr. Roshini T V",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/cass-01.jpeg"
+      },
+      {
+        "name": "Sanjay Sivaprasad",
+        "role": "CHAIRPERSON",
+        "image": "/chapters/people/cass-02.jpeg"
+      },
+      {
+        "name": "Adithya Sahadevan",
+        "role": "VICE CHAIRPERSON",
+        "image": "/chapters/people/cass-03.jpeg"
+      },
+      {
+        "name": "Yash Kiran VP",
+        "role": "SECRETARY",
+        "image": "/chapters/people/cass-04.jpeg"
+      },
+      {
+        "name": "Abhinav S",
+        "role": "TREASURER",
+        "image": "/chapters/people/cass-05.jpeg"
+      },
+      {
+        "name": "Nandhana Ashok",
+        "role": "WEB MASTER",
+        "image": "/chapters/people/cass-06.jpeg"
+      },
+      {
+        "name": "Navaneeth P",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/cass-07.jpeg"
+      }
+    ],
+    "logo": "/chapters/cass.jpg",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#cass"
+  },
+  {
+    "id": "sps",
+    "name": "IEEE SPS",
+    "description": "The IEEE Signal Processing Society (SPS) focuses on advancing technologies related to the analysis, processing, and interpretation of signals such as audio, images, and data. It promotes innovation in areas like digital signal processing, machine learning, speech and image processing, and communication systems. Through workshops, technical sessions, and hands-on activities, SPS provides students with opportunities to explore modern signal processing techniques and develop practical skills in data analysis, multimedia processing, and intelligent signal-based applications.",
+    "team": [
+      {
+        "name": "SHIMNA P K",
+        "role": "CHAPTER ADVISOR",
+        "image": "/chapters/people/sps-01.jpeg"
+      },
+      {
+        "name": "ABIN ANOJ",
+        "role": "CHAIR",
+        "image": "/chapters/people/sps-02.jpg"
+      },
+      {
+        "name": "ADIN JO KRIST",
+        "role": "VICE CHAIR",
+        "image": "/chapters/people/sps-03.jpeg"
+      },
+      {
+        "name": "THOMAS JEFRY",
+        "role": "SECRETARY",
+        "image": "/chapters/people/sps-04.jpeg"
+      },
+      {
+        "name": "VISHNU P P",
+        "role": "TREASURER",
+        "image": "/chapters/people/sps-05.jpeg"
+      },
+      {
+        "name": "EMILY JOSEPH",
+        "role": "TECHNICAL COORDINATOR",
+        "image": "/chapters/people/sps-06.jpeg"
+      },
+      {
+        "name": "ABHINAV R",
+        "role": "DESIGN LEAD",
+        "image": "/chapters/people/sps-07.jpeg"
+      },
+      {
+        "name": "FINNY M BINOY",
+        "role": "WEB MASTER",
+        "image": "/chapters/people/sps-08.jpeg"
+      },
+      {
+        "name": "ANGELIN MARIA",
+        "role": "EVENT COORDINATOR",
+        "image": "/chapters/people/sps-09.jpeg"
+      }
+    ],
+    "logo": "/chapters/sps.png",
+    "source": "https://github.com/rohnroy0/IEEE-SB-VJEC-/blob/main/chapters.html#sps"
+  }
+]

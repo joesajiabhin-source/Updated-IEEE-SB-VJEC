@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import "../../public/team/team.css";
+import "../../public/achievements/board.css";
 import { Toaster } from "@/components/ui/toaster";
 
 const inter = Inter({

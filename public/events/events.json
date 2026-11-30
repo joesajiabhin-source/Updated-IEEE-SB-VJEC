@@ -1,0 +1,319 @@
+[
+  {
+    "title": "VYORA'26",
+    "description": "IEEE SB VJEC, in collaboration with IEEE CIS SBC VJEC, presents VYORA'26, a two-day celebration of ideas, innovation, technology, and experiences, bringing together students and curious minds at Vimal Jyothi Engineering College. Join us to learn, collaborate, explore, and belong.",
+    "date": [
+      "09",
+      "OCT",
+      "2026"
+    ],
+    "image": "images/vyora26.jpeg"
+  },
+  {
+    "title": "Webinar Session on Quantity Surveying",
+    "description": "IEEE SB VJEC, in association with ENTRI App, IEEE SB SBCE, IEEE SB Toc H, and IEEE SB GECI, presents an insightful webinar on Quantity Surveying. Explore the field, understand its opportunities, and gain valuable insights from an expert speaker.",
+    "date": [
+      "08",
+      "AUG"
+    ],
+    "image": "images/quantity_survey.jpeg"
+  },
+  {
+    "title": "Webinar on AI & Robotics",
+    "description": "IEEE SB VJEC, in association with ENTRI App, presents an engaging webinar on AI & Robotics. Discover the rapidly evolving world of Artificial Intelligence and Robotics, explore emerging career opportunities, and gain valuable insights from industry experts.",
+    "date": [
+      "25",
+      "JUL"
+    ],
+    "image": "images/entri.jpeg"
+  },
+  {
+    "title": "A Multi-Criteria Framework for Optimal Solar Farm Site Selection",
+    "description": "IEEE PES Kerala Chapter presents an insightful international lecture on the future of solar energy planning. The session explores how GIS-based multi-criteria decision-making and intelligent approaches can identify optimal solar farm locations, enabling smarter and more sustainable renewable energy solutions.",
+    "date": [
+      "11",
+      "JUL"
+    ],
+    "image": "images/inter_lecture_26.jpeg"
+  },
+  {
+    "title": "LayerX: Hands-on Workshop on PCB Designing using KiCad",
+    "description": "IEEE CASS SBC VJEC, in association with Usizo Solutions Pvt. Ltd., presents LayerX, an immersive two-day workshop designed to introduce participants to the complete PCB design workflow using KiCad. Learn schematic design, PCB layout, routing techniques, industry-oriented practices, and gain hands-on experience with one of the most powerful open-source EDA tools.",
+    "date": [
+      "24",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/usizo_solutions.jpeg"
+  },
+  {
+    "title": "AIDEXX: Technical Workshops",
+    "description": "The technical workshop programme conducted as part of AIDEXX (Advancing Intelligence, Development, Engagement, Excellence & Exemplary) provided students with opportunities to explore emerging technologies, understand software development practices, and gain exposure to practical applications of computing. Organized by IEEE CIS SBC VJEC across two days (09–10 October 2026), the programme featured an introductory session on IEEE and three parallel technical workshops covering Data Science and Analytics using Python, Artificial Intelligence and Machine Learning, and Git and GitHub.",
+    "date": [
+      "10",
+      "OCT",
+      "2026"
+    ],
+    "image": "images/aidexx.jpeg"
+  },
+  {
+    "title": "Kargil Vijay Diwas Poster Design Competition",
+    "description": "IEEE SB VJEC organized the Kargil Vijay Diwas Poster Design Competition, providing participants an opportunity to express their creativity and pay tribute to the courage, sacrifice, and patriotism of the brave soldiers who fought in the Kargil War. Participants created meaningful posters based on the theme \"Kargil Victory (Kargil Vijay Diwas)\" to honor our nation's heroes through art.",
+    "date": [
+      "08",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/cargil_26.jpeg"
+  },
+  {
+    "title": "National Doctors' Day Observation Quiz",
+    "description": "IEEE SB VJEC organized an engaging online quiz as part of National Doctors' Day Observation, celebrating the invaluable contributions of doctors and healthcare professionals. The quiz encouraged participants to test their knowledge through interesting facts and awareness about the medical field while honoring the dedication of healthcare heroes.",
+    "date": [
+      "05",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/quiz_comp_26.jpeg"
+  },
+  {
+    "title": "From Research to Publication: Start Your IEEE Journey",
+    "description": "IEEE SB VJEC, in collaboration with IEEE CIS SBC VJEC and IEDC VJEC, presents a workshop on IEEE Paper Submission exclusively for S7 ADS students. The session will provide a comprehensive introduction to the research publication process, covering paper writing, formatting, selecting the right publication venue, and successfully submitting an IEEE paper.",
+    "date": [
+      "2",
+      "JULY",
+      "2026"
+    ],
+    "image": "images/workshop.jpeg"
+  },
+  {
+    "title": "Poster Making Competition – Anti Drug Awareness",
+    "description": "IEEE SB Vimal Jyothi Engineering College, in association with IEEE PES SBC VJEC and IEEE PELS SBC VJEC, conducted a Digital Poster Making Competition on the theme \"Anti Drug\". The competition encouraged students to express their creativity and spread awareness about building a drug-free society through impactful digital posters.",
+    "date": [
+      "01",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/poster_making_comp.jpeg"
+  },
+  {
+    "title": "CIRCUITFORGE 2026",
+    "description": "A Circuit Design Competition organized by IEEE IES SBC LBSCEK in collaboration with IEEE SB VJEC and IEEE PES SBC VJEC. The competition encouraged participants to showcase their creativity and engineering skills by developing innovative hardware or simulation-based solutions under the theme \"Innovating Circuits for AI-Driven Smart Solutions.\"",
+    "date": [
+      "30",
+      "JUN",
+      "2026"
+    ],
+    "image": "images/circuitforge%202026%201%20.jpeg"
+  },
+  {
+    "title": "Beyond Automation: AI Can Do Your Job—What Can You Do?",
+    "description": "IEEE CS SBC VJEC, in collaboration with IEEE Computer Society Kerala Chapter and IEEE Young Professionals Kerala Section, successfully conducted an insightful session under the INFORMATYKA 6.0 initiative. The session explored how to stay relevant in an AI-driven world by understanding the skills, mindset, and strategies required to thrive beyond automation.",
+    "date": [
+      "29",
+      "JUN",
+      "2026"
+    ],
+    "image": "images/informatyka1.jpeg"
+  },
+  {
+    "title": "Certification Ceremony",
+    "description": "The Certification Ceremony was organized to recognize and celebrate the achievements of students who successfully completed various IEEE activities, workshops, and programs. The event served as an opportunity to acknowledge their dedication, learning, and active participation while encouraging continued professional and technical growth.",
+    "date": [
+      "24",
+      "JUN",
+      "2026"
+    ],
+    "image": "images/certification_ceremony.jpeg"
+  },
+  {
+    "title": "IEEE SB VJEC General Meeting",
+    "description": "The IEEE SB VJEC General Meeting brought together members to discuss upcoming activities, review ongoing initiatives, and strengthen collaboration within the student branch. The session provided an opportunity for members to share ideas, stay informed about branch developments, and actively contribute to future plans.",
+    "date": [
+      "23",
+      "JUN",
+      "2026"
+    ],
+    "image": "images/general_meeting_23_june_26.jpeg"
+  },
+  {
+    "title": "Roadmap to Success in Engineering: Does Engineering Suit You?",
+    "description": "A webinar organized for higher secondary students and engineering aspirants, offering valuable insights into engineering education, career pathways, industry expectations, and future opportunities. The session featured expert talks by Dr. Gilesh M P and Rony Thomas, helping participants gain clarity and confidence in making informed decisions about their academic and professional futures.",
+    "date": [
+      "12",
+      "JUN",
+      "2026"
+    ],
+    "image": "images/roadmap_to_success.jpeg"
+  },
+  {
+    "title": "TWO-WEEK INTERNSHIP TRAINING PROGRAM ON AI,ML,DS AND FULL STACK WEB DEVELOPMENT",
+    "description": "An intensive and industry-focused internship designed to equip you with practical skills in emerging technologies.",
+    "date": [
+      "25",
+      "MAY",
+      "2026"
+    ],
+    "image": "images/internship.jpeg"
+  },
+  {
+    "title": "Summer Camp 2026",
+    "description": "An immersive learning experience designed to innovate, integrate, and inspire. Join us for sessions on cutting-edge technologies and expert-led discussions.",
+    "date": [
+      "18",
+      "MAY",
+      "2026"
+    ],
+    "image": "images/summer-camp.jpeg"
+  },
+  {
+    "title": "Two-Week Internship Training Programme on IoT Robotics, Drone & 3D Printing",
+    "description": "Gain hands-on experience in IoT, Robotics, Drone Technology, 3D Printing & Industrial Robot through expert sessions and practical workshops.",
+    "date": [
+      "18",
+      "MAY",
+      "2026"
+    ],
+    "image": "images/iot_robotics_drone_internship.jpeg"
+  },
+  {
+    "title": "Profile to Power",
+    "description": "IEEE CAS SBC VJEC, in association with IEDC VJEC, conducted “Profile to Power,” a LinkedIn workshop designed to help students strengthen their professional presence. Led by Sanjay Sivaprasad, Chairperson of IEEE CAS SBC VJEC, the session covered profile optimization, showcasing skills and projects, personal branding, networking strategies, and increasing visibility to recruiters and industry professionals.",
+    "date": [
+      "19",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/profile_to_power.jpeg"
+  },
+  {
+    "title": "Annual General Meeting 2026",
+    "description": "The Annual General Meeting brought together members to review the branch's achievements, discuss future initiatives, and strengthen collaboration for the upcoming year.",
+    "date": [
+      "18",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/annual_general_meeting.jpeg"
+  },
+  {
+    "title": "Membership Development Session",
+    "description": "Membership Development Session As part of the initiative to strengthen the IEEE community at VJEC, IEEE RAS conducted a Membership Development Session to create awareness about the benefits, opportunities, and professional growth offered through IEEE membership. The session highlighted the value of being an IEEE member, including access to global technical resources, networking opportunities, leadership experiences, scholarships, and various platforms for skill development. The program was organized by IEEE RAS in collaboration with IEEE PES, IEEE CAS, and IEDC, encouraging students to actively engage with IEEE activities and explore opportunities for technical and professional growth.",
+    "date": [
+      "18",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/mds.jpeg"
+  },
+  {
+    "title": "Level Up with LinkedIn",
+    "description": "The IEEE Robotics and Automation Society (RAS) SBC VJEC, in association with IEEE PES SBC VJEC, IEEE CAS SBC VJEC, IEDC VJEC, and the Institution's Innovation Council, successfully conducted this engaging workshop focused on enhancing professional visibility, credibility, and career growth through effective LinkedIn networking and personal branding.",
+    "date": [
+      "18",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/level_up_with_linkedin.jpeg"
+  },
+  {
+    "title": "CIS EXECOM Meet with Mentor",
+    "description": "An interactive mentoring session where the CIS Executive Committee engaged with their mentor, gaining valuable guidance, leadership insights, and direction for future activities.",
+    "date": [
+      "10",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/cis_metor_meet.jpeg"
+  },
+  {
+    "title": "Membership Development Program",
+    "description": "A member-focused session designed to introduce IEEE opportunities, encourage active participation, and help students maximize the benefits of professional networking, technical activities, and leadership development.",
+    "date": [
+      "10",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/md_session.jpeg"
+  },
+  {
+    "title": "Wisdom Wave – International Women's Day Quiz",
+    "description": "Organized as part of International Women's Day celebrations, Wisdom Wave challenged participants through engaging quiz rounds that celebrated women's achievements, history, and contributions across diverse fields.",
+    "date": [
+      "08",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/quiz_comp.jpeg"
+  },
+  {
+    "title": "Women's Day Seminar",
+    "description": "Organized in celebration of International Women's Day, this seminar highlighted the achievements, contributions, and empowerment of women while fostering meaningful discussions on leadership and equality.",
+    "date": [
+      "07",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/womens_day_seminar.jpeg"
+  },
+  {
+    "title": "Photography Contest",
+    "description": "A creative competition that encouraged participants to showcase their photography skills, capture unique perspectives, and express stories through the lens of their cameras.",
+    "date": [
+      "07",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/photo_comp.jpeg"
+  },
+  {
+    "title": "Poster Making Competition",
+    "description": "A design-focused competition that provided participants with an opportunity to showcase their creativity, visual storytelling skills, and innovative ideas through impactful poster designs.",
+    "date": [
+      "07",
+      "MAR",
+      "2026"
+    ],
+    "image": "images/poster_making_comp.jpeg"
+  },
+  {
+    "title": "CIS Membership Development",
+    "description": "A dedicated membership development session organized by the IEEE Computational Intelligence Society (CIS) to introduce students to the society's activities, benefits, and opportunities while fostering greater engagement within the CIS community.",
+    "date": [
+      "25",
+      "FEB",
+      "2026"
+    ],
+    "image": "images/cis_md_session.jpeg"
+  },
+  {
+    "title": "Understanding Large Language Models: Theory to Practice",
+    "description": "Organized by IEEE CIS as part of the AI India Pre-Summit Event 2026, this hands-on workshop introduced participants to the fundamentals of Large Language Models (LLMs), covering key concepts, real-world applications, and practical implementation techniques.",
+    "date": [
+      "07",
+      "FEB",
+      "2026"
+    ],
+    "image": "images/large_lang_model.jpeg"
+  },
+  {
+    "title": "Classroom to Career Arena – A Glimpse of Your Journey Ahead",
+    "description": "Organized by IEEE CIS SBC VJEC, this webinar provided students with valuable insights into career development, industry expectations, and the transition from academic learning to professional success.",
+    "date": [
+      "14",
+      "JAN",
+      "2026"
+    ],
+    "image": "images/classroom_to_career.jpeg"
+  },
+  {
+    "title": "LaTeX for Beginners: A Hands-On Workshop",
+    "description": "Organized by IEEE CIS SBC VJEC, this hands-on workshop introduced students to LaTeX, enabling them to create professional technical documents, reports, and research papers through practical learning and guided exercises.",
+    "date": [
+      "17",
+      "DEC",
+      "2025"
+    ],
+    "image": "images/latex_beginer.jpeg"
+  }
+]

@@ -1,0 +1,144 @@
+.chapters-section{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 75%,#f1f5ff 0,transparent 38%),radial-gradient(ellipse at 4% 100%,#efe9ff 0,transparent 32%),radial-gradient(ellipse at 100% 0,#e1f8ef 0,transparent 30%),#fff;color:#111722;padding:clamp(80px,11vh,110px) 24px clamp(80px,11vh,110px);scroll-margin-top:0;overflow:hidden;min-height:calc(100svh - 4px);border:2px solid #c6c6c9;border-radius:clamp(26px,3vw,49px);display:flex;flex-direction:column;justify-content:center}
+.chapter-hand-scene{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.chapter-hand-scene svg{display:block;width:100%;height:100%}
+.chapter-hand-scene .arm{fill:none;stroke:currentColor;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.chapter-hand-scene .finger-line,.chapter-hand-scene .finger-line path{fill:none;stroke:white;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chapter-hand-scene .rays{fill:none;stroke-width:4.5;stroke-linecap:round}
+.chapters-heading,.chapter-orbit-host{position:relative;z-index:1}
+.chapters-heading{z-index:3}
+.chapters-heading h2{background:linear-gradient(105deg,#0c1630 0%,#111a36 56%,#7541f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chapters-heading{max-width:1200px;margin:auto;text-align:center}
+.chapters-eyebrow{font-size:10px!important;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#506282;margin:0 0 18px}
+.chapters-heading h2{font-size:clamp(30px,3.5vw,50px);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin:0 0 18px}
+.chapters-heading>p:last-child{color:#737a87;font-size:clamp(14px,1.25vw,18px);line-height:1.6;margin:0}
+.chapter-orbit-host{width:100%;max-width:1100px;margin:0 auto}
+.chapter-orbit{position:relative;height:clamp(300px,43svh,440px);perspective:1100px;perspective-origin:50% 43%;margin:12px auto 0;touch-action:pan-y;user-select:none;cursor:grab}
+.chapter-orbit.is-dragging,.chapter-orbit.is-dragging .chapter-card{cursor:grabbing}
+.chapter-orbit.is-dragging .chapter-surface{transform:none!important;transition:none}
+.chapter-card{position:absolute;left:50%;top:43%;border:0;background:transparent;border-radius:20px;transform-style:preserve-3d;cursor:pointer;padding:0;will-change:transform;-webkit-tap-highlight-color:transparent}
+.chapter-surface{position:absolute;inset:0;display:block;border:2px solid #ffffffd9;border-radius:inherit;background:linear-gradient(140deg,#ffffffd9,#edf2ffdf);transform-style:preserve-3d;box-shadow:0 16px 34px #705dd62e,0 0 0 1px #b7c7fa75;transition:transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .36s,border-color .36s;pointer-events:none}
+.chapter-face{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:20px;border-radius:15px;backface-visibility:hidden;mix-blend-mode:multiply;pointer-events:none}
+.chapter-face--back{transform:rotateY(180deg)}
+@media(hover:hover){.chapter-card:hover .chapter-surface{transform:translateY(-18px) translateZ(30px) rotateX(var(--hover-y,0deg)) rotateY(var(--hover-x,0deg)) scale(1.12);border-color:#88a8db;background:#f1f5fc;box-shadow:0 20px 48px #174a9826,0 0 0 3px #709eea16}}
+.chapter-card:focus-visible .chapter-surface{transform:translateY(-12px) scale(1.08);border-color:#88a8db;box-shadow:0 16px 40px #174a9826}
+.chapter-card:focus-visible{outline:3px solid #3556a3;outline-offset:5px}
+.chapter-hint{text-align:center;color:#9296a0;font-size:11px;letter-spacing:.04em;margin:0 0 20px}
+.chapter-orbit-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.chapter-orbit-controls button{border:1px solid #e5e7ed;background:#fff;color:#344361;border-radius:100px;height:36px;min-width:36px;cursor:pointer;font-size:14px}
+.chapter-orbit-controls button:nth-child(2){font-size:11px;min-width:124px;padding:0 16px}
+.chapter-shortcuts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:24px auto 0}
+.chapter-shortcuts button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 10px;color:#828997;font-size:10px;letter-spacing:.08em;cursor:pointer}
+.chapter-shortcuts button:hover{color:#174a98;border-bottom-color:#174a98}
+.chapter-orbit-controls button:focus-visible,.chapter-shortcuts button:focus-visible{outline:2px solid #3556a3;outline-offset:3px}
+.chapter-modal-open{overflow:hidden}
+.chapter-dialog{position:fixed;inset:0;width:min(900px,calc(100vw - 40px));max-height:calc(100dvh - 48px);margin:auto;border:1px solid #e7e9ef;border-radius:28px;background:#fff;color:#141b29;padding:50px 40px;overflow-y:auto;box-shadow:0 40px 120px #14243b30}
+.chapter-dialog[open]{display:grid;grid-template-columns:240px 1fr;gap:42px;align-items:start}
+.chapter-dialog::backdrop{background:#e7ebf1c9;backdrop-filter:blur(9px)}
+.chapter-close{position:absolute;right:15px;top:12px;width:34px;height:34px;border:0;background:#f3f5f8;border-radius:50%;font-size:24px;color:#586175;cursor:pointer;z-index:2}
+.chapter-feature{width:240px;height:270px;border-radius:20px;display:grid;place-items:center;background:#f5f5f5;transform-origin:top left}
+.chapter-feature img{width:85%;height:85%;object-fit:contain;mix-blend-mode:multiply}
+.chapter-detail .chapters-eyebrow{margin:5px 0 14px;font-size:9px!important}
+.chapter-detail h3{font-size:38px;letter-spacing:-.05em;line-height:1.1;margin:0 0 20px;font-weight:600}
+.chapter-description{font-size:14px;line-height:1.9;color:#616a79;margin:0}
+.chapter-team-heading{border-top:1px solid #e8ebf1;padding-top:24px;margin:26px 0 16px;font-size:13px;font-weight:600}
+.chapter-team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.chapter-team dt{font-size:8px;letter-spacing:.08em;color:#858b96;text-transform:uppercase;margin-bottom:5px}
+.chapter-team dd{margin:0;font-size:11px;line-height:1.5;color:#38445b;text-transform:capitalize}
+@media(max-width:600px){.chapters-section{padding:90px 16px;min-height:max(650px,calc(100svh - 4px));border-radius:28px}.chapter-orbit{height:330px;perspective:800px}.chapter-card{border-radius:10px}.chapter-face{padding:10px;border-radius:9px}.chapter-dialog{padding:48px 24px 28px;border-radius:20px}.chapter-dialog[open]{grid-template-columns:1fr;gap:28px}.chapter-feature{width:155px;height:170px;margin:auto}.chapter-detail h3{font-size:32px}.chapter-description{font-size:13px}.chapters-heading>p:last-child{font-size:13px}}
+@media(max-width:600px){.chapter-hand-scene svg{width:100%;margin-left:0;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.chapter-card{will-change:auto}.chapter-surface{transition:none}.chapter-card:hover .chapter-surface,.chapter-card:focus-visible .chapter-surface{transform:none}}
+
+/* A full-screen stage keeps the decorative arms outside the detail panel. */
+.chapter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:24px;border:0;border-radius:0;background:radial-gradient(ellipse at 22% 94%,#e2dafa 0,transparent 42%),radial-gradient(ellipse at 95% 5%,#d8f4e8 0,transparent 36%),#f9f8fc;box-shadow:none;overflow:auto}
+.chapter-dialog[open]{display:flex;align-items:center;justify-content:center}
+.chapter-dialog::backdrop{background:#dce3efaa;backdrop-filter:blur(9px)}
+.chapter-dialog-scenery{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.chapter-dialog-scenery svg{width:100%;height:100%;display:block}
+.chapter-dialog-scenery .arm{fill:none;stroke:currentColor;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.chapter-dialog-scenery .rays{fill:none;stroke-width:4.5;stroke-linecap:round}
+.chapter-dialog-panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);align-items:start;gap:42px;width:min(1100px,100%);padding:55px 48px;border:2px solid #ffffffdd;border-radius:40px;background:linear-gradient(135deg,#f0effaee,#fbf9fded 70%,#fff1f2ee);box-shadow:0 30px 85px #705dbb3b,0 18px 60px #d5747e26;backdrop-filter:blur(18px)}
+.chapter-close{top:18px;right:18px;width:42px;height:42px;color:#1b2945;background:#f8f8ff;border:1px solid #fff;box-shadow:0 4px 14px #7281a221;font-size:28px}
+.chapter-feature{position:relative;overflow:hidden;width:100%;height:340px;border:2px solid #fff;border-radius:28px;background:linear-gradient(150deg,#e3f4ed 0%,#fafbfa 34%,#f9f9f9 72%,color-mix(in srgb,var(--chapter-accent) 35%,white) 100%);box-shadow:0 14px 30px #7485a12b}
+.chapter-feature img{position:relative;z-index:1;width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply}
+.chapter-detail .chapters-eyebrow{font-size:10px!important;color:#526078;letter-spacing:.17em;margin:2px 0 20px}
+.chapter-detail .chapters-eyebrow:after{content:'';display:block;margin-top:16px;width:48px;height:6px;border-radius:6px;background:var(--chapter-accent)}
+.chapter-detail h3{font-size:clamp(38px,5vw,68px);font-weight:800;letter-spacing:-.05em;margin:0 0 18px;color:#10172a}
+.chapter-detail h3 span{color:var(--chapter-accent)}
+.chapter-description{font-size:15px;line-height:1.7;color:#45546b}
+.chapter-team-heading{border-color:#dfe1ed;font-size:20px;margin:24px 0 20px;padding-top:20px}
+.chapter-team-heading:before{content:'';display:inline-block;vertical-align:middle;width:34px;height:34px;margin-right:12px;border-radius:9px;background:color-mix(in srgb,var(--chapter-accent) 19%,white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2358a706' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3'/%3E%3Cpath d='M6 19v-2a6 6 0 0112 0v2zM4 10a2 2 0 010-4M20 10a2 2 0 000-4M2 18v-1a4 4 0 013-4M22 18v-1a4 4 0 00-3-4'/%3E%3C/svg%3E") center/22px no-repeat}
+.chapter-team{gap:16px 22px}
+.chapter-team dt{font-size:9px;font-weight:700;letter-spacing:.14em;margin:0 0 5px 16px}
+.chapter-team dd{display:flex;align-items:center;min-height:45px;padding:6px 12px 6px 7px;border-radius:16px;background:#f2f2f8;color:#1c2740;box-shadow:0 2px 4px #adb5ca44;font-size:13px;font-weight:600}
+.chapter-team dd:before{content:'';display:block;flex:0 0 32px;height:32px;margin-right:10px;border-radius:9px;background:#e5defe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='%236844e8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='3.2'/%3E%3Cpath d='M5 20v-1a7 7 0 0114 0v1'/%3E%3C/svg%3E") center/21px no-repeat}
+.chapter-team>div:nth-child(3n+2) dd:before{background-color:#ffefd0}
+.chapter-team>div:nth-child(3n+3) dd:before{background-color:#d5f4e8}
+@media(max-width:700px){.chapter-dialog{padding:20px 16px;align-items:flex-start!important}.chapter-dialog-panel{grid-template-columns:1fr;gap:24px;margin:auto;padding:48px 24px 28px;border-radius:26px}.chapter-feature{width:min(210px,100%);height:210px;margin:auto}.chapter-detail h3{font-size:38px}.chapter-description{font-size:13px}.chapter-team-heading{font-size:17px}.chapter-team{gap:12px}.chapter-team dd{font-size:11px}.chapter-dialog-scenery svg{width:100%;margin-left:0}}
+
+/* Glass cards with a colored, layered wave, echoing each society's identity. */
+.chapter-surface{overflow:hidden;border:2px solid #fffffff2;background:linear-gradient(145deg,#ffffff 8%,color-mix(in srgb,var(--card-accent) 10%,#f8f9ff) 100%);box-shadow:0 18px 34px color-mix(in srgb,var(--card-accent) 24%,transparent),0 0 0 1px color-mix(in srgb,var(--card-accent) 25%,white)}
+.chapter-surface:before,.chapter-surface:after{content:'';position:absolute;left:-15%;width:145%;height:37%;bottom:-21%;border-radius:50% 48% 0 0;pointer-events:none}
+.chapter-surface:before{background:color-mix(in srgb,var(--card-accent) 25%,transparent);transform:rotate(-16deg) translateY(-22px)}
+.chapter-surface:after{background:linear-gradient(130deg,color-mix(in srgb,var(--card-accent) 55%,white),var(--card-accent));transform:rotate(-17deg)}
+.chapter-face{z-index:1;padding:20px 20px 35px}
+@media(hover:hover){.chapter-card:hover .chapter-surface{background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--card-accent) 16%,#fff));border-color:#fff;box-shadow:0 22px 45px color-mix(in srgb,var(--card-accent) 32%,transparent),0 0 0 2px color-mix(in srgb,var(--card-accent) 35%,white)}}
+
+/* The preview grows into a screen-filling, independently scrollable detail view. */
+.chapter-dialog{background:#111a3355;backdrop-filter:blur(8px);overflow-y:auto;overscroll-behavior:contain;transition:background .45s ease}
+.chapter-dialog[open]{align-items:center;justify-content:center}
+.chapter-dialog-scenery{opacity:0;transition:opacity .45s;z-index:0}
+.chapter-dialog-panel{width:min(860px,100%);max-height:min(76dvh,650px);overflow:auto;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:32px;padding:48px 42px;transition:width .5s ease,max-height .5s ease,border-radius .5s ease,padding .5s ease}
+.chapter-dialog-panel .chapter-feature{height:255px}
+.chapter-dialog:not(.is-expanded) .chapter-team-heading,.chapter-dialog:not(.is-expanded) .chapter-team,.chapter-dialog:not(.is-expanded) .chapter-source{display:none}
+.chapter-expand{grid-column:2;justify-self:start;border:0;border-radius:99px;padding:12px 20px;background:var(--chapter-accent);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chapter-expand:focus-visible,.chapter-close:focus-visible,.chapter-source:focus-visible{outline:3px solid #3521bc;outline-offset:3px}
+.chapter-dialog.is-expanded{background:radial-gradient(ellipse at 22% 94%,#e2dafa 0,transparent 42%),radial-gradient(ellipse at 95% 5%,#d8f4e8 0,transparent 36%),#f9f8fc;align-items:flex-start}
+.chapter-dialog.is-expanded .chapter-dialog-scenery{opacity:1}
+.chapter-dialog.is-expanded .chapter-dialog-panel{width:100%;min-height:calc(100dvh - 48px);max-height:none;overflow:visible;grid-template-columns:minmax(220px,300px) minmax(0,1fr);padding:clamp(56px,8vh,90px) clamp(35px,8vw,130px);border-radius:30px}
+.chapter-dialog.is-expanded .chapter-feature{height:340px}
+.chapter-source{display:inline-block;margin-top:28px;color:var(--chapter-accent);font-weight:700;font-size:14px}
+@media(max-width:700px){.chapter-dialog[open]{align-items:center!important}.chapter-dialog-panel{grid-template-columns:1fr;gap:16px;max-height:80dvh;padding:48px 24px 25px}.chapter-dialog-panel .chapter-feature{width:150px;height:150px}.chapter-expand{grid-column:1}.chapter-dialog.is-expanded{align-items:flex-start!important}.chapter-dialog.is-expanded .chapter-dialog-panel{min-height:calc(100dvh - 40px);grid-template-columns:1fr;padding:54px 24px 36px}.chapter-dialog.is-expanded .chapter-feature{height:210px;width:min(210px,100%)}}
+@media(prefers-reduced-motion:reduce){.chapter-dialog,.chapter-dialog-panel,.chapter-dialog-scenery{transition:none}}
+
+/* A soft color wash gives each card depth while keeping the logo legible. */
+.chapter-surface{background:radial-gradient(ellipse at 20% 0%,#fff 0,transparent 58%),linear-gradient(145deg,#ffffff 10%,color-mix(in srgb,var(--card-accent) 18%,#f6f8ff) 100%)}
+.chapter-surface:before{background:linear-gradient(115deg,color-mix(in srgb,var(--card-accent) 10%,white),color-mix(in srgb,var(--card-accent) 42%,white))}
+.chapter-surface:after{background:linear-gradient(125deg,color-mix(in srgb,var(--card-accent) 45%,white),var(--card-accent) 85%)}
+.chapter-dialog-panel{transition:none}
+
+/* Continuous washes keep the chapter colors blended into the glass surface. */
+.chapter-surface{background:radial-gradient(ellipse at 85% 100%,color-mix(in srgb,var(--card-accent) 48%,white) 0%,color-mix(in srgb,var(--card-accent) 19%,white) 34%,transparent 72%),linear-gradient(155deg,#fff 5%,color-mix(in srgb,var(--card-accent) 8%,#f8f9ff) 100%)}
+.chapter-surface:before{left:-10%;bottom:-10%;width:125%;height:65%;border-radius:0;transform:none;background:radial-gradient(ellipse at 76% 95%,color-mix(in srgb,var(--card-accent) 55%,transparent),transparent 68%)}
+.chapter-surface:after{left:0;bottom:0;width:100%;height:48%;border-radius:0;transform:none;background:linear-gradient(to top,color-mix(in srgb,var(--card-accent) 48%,transparent),transparent)}
+@media(hover:hover){.chapter-card:hover .chapter-surface{background:radial-gradient(ellipse at 85% 100%,color-mix(in srgb,var(--card-accent) 48%,white),color-mix(in srgb,var(--card-accent) 14%,white) 45%,#fff 85%)}}
+
+/* Keep the expanding panel at viewport size; its contents scroll inside it. */
+.chapter-dialog.is-expanded{align-items:center;overflow:hidden}
+.chapter-dialog.is-expanded .chapter-dialog-panel{height:calc(100dvh - 48px);min-height:0;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+@media(max-width:700px){.chapter-dialog.is-expanded{align-items:center!important}.chapter-dialog.is-expanded .chapter-dialog-panel{height:calc(100dvh - 40px);min-height:0;max-height:calc(100dvh - 40px)}}
+
+/* Chapter detail stage: a logo card and chapter-colored information panel. */
+.chapter-dialog-panel{background:linear-gradient(130deg,#e9ecfff2,#fbfafff5 52%,color-mix(in srgb,var(--chapter-accent) 8%,#fff) 100%);border:2px solid #ffffffeb;box-shadow:0 26px 65px #7067bb45,0 12px 40px color-mix(in srgb,var(--chapter-accent) 14%,transparent)}
+.chapter-dialog.is-expanded .chapter-dialog-panel{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:clamp(30px,4vw,58px);padding:clamp(55px,7vh,80px) clamp(28px,5vw,80px);align-content:start}
+.chapter-dialog.is-expanded .chapter-feature{height:clamp(330px,57vh,500px)}
+.chapter-feature{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--chapter-accent) 30%,white),transparent 34%),linear-gradient(150deg,#fff 0%,#f8f9fb 72%,color-mix(in srgb,var(--chapter-accent) 24%,white));box-shadow:0 18px 30px color-mix(in srgb,var(--chapter-accent) 18%,transparent),0 12px 28px #6574a12b}
+.chapter-feature:after{content:'';position:absolute;bottom:-20%;left:-15%;width:145%;height:34%;border-radius:50% 50% 0 0;transform:rotate(-14deg);background:linear-gradient(135deg,color-mix(in srgb,var(--chapter-accent) 28%,white),var(--chapter-accent));opacity:.8}
+.chapter-feature img{z-index:2}
+.chapter-detail .chapters-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:9px 18px 9px 9px;background:#ffffffa8;border:1px solid #fff;border-radius:999px;box-shadow:0 3px 10px #8c9cb226;color:#1d2941;font-size:10px!important;letter-spacing:.08em}
+.chapter-detail .chapters-eyebrow:before{content:'◇';display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--chapter-accent) 20%,white);color:var(--chapter-accent);font-size:22px}
+.chapter-detail .chapters-eyebrow:after{display:none}
+.chapter-detail h3{font-size:clamp(38px,4vw,64px);margin:0 0 18px}
+.chapter-detail h3:after{content:'';display:block;width:70px;height:6px;border-radius:10px;margin-top:12px;background:var(--chapter-accent)}
+.chapter-description{font-size:clamp(14px,1.1vw,17px);line-height:1.65;color:#263957}
+.chapter-topics{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.chapter-topic{padding:9px 14px;border-radius:999px;background:color-mix(in srgb,var(--chapter-accent) 10%,white);color:#1c2b3c;font-size:12px;font-weight:700;box-shadow:0 2px 6px #9faaba22}
+.chapter-topic:before{content:'✦';color:var(--chapter-accent);margin-right:7px}
+.chapter-committee{padding:18px;border-radius:24px;background:linear-gradient(130deg,#ffffffd9,color-mix(in srgb,var(--chapter-accent) 8%,white));border:1px solid #fff;box-shadow:0 10px 25px color-mix(in srgb,var(--chapter-accent) 13%,transparent)}
+.chapter-committee .chapter-team-heading{border:0;margin:0 0 16px;padding:0;font-size:20px}
+.chapter-committee .chapter-team{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.chapter-committee .chapter-team>div{min-width:0;padding:10px;border-radius:15px;background:#ffffffb5;box-shadow:0 3px 10px #9faaba22}
+.chapter-committee .chapter-team dt{margin:0 0 4px;font-size:9px;letter-spacing:.05em}
+.chapter-committee .chapter-team dd{padding:0;min-height:0;background:none;box-shadow:none;font-size:13px}
+.chapter-committee .chapter-team dd:before{flex-basis:30px;height:30px}
+.chapter-dialog:not(.is-expanded) .chapter-committee,.chapter-dialog:not(.is-expanded) .chapter-topics{display:none}
+@media(max-width:700px){.chapter-dialog.is-expanded .chapter-dialog-panel{grid-template-columns:1fr;gap:22px;padding:55px 22px 32px}.chapter-dialog.is-expanded .chapter-feature{width:min(230px,100%);height:230px}.chapter-detail .chapters-eyebrow{margin-bottom:16px}.chapter-committee{padding:14px}.chapter-committee .chapter-team{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
