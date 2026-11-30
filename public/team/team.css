@@ -23,6 +23,8 @@
 .team-motion-ready .team-column .team-portrait{opacity:0;transform:translateY(50px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
 .team-motion-ready .team-column .team-portrait.is-visible{opacity:1;transform:translateY(0)}
 .team-label{left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 20px);justify-content:center}
+.team-profile-link{position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer}
+.team-profile-link:focus-visible{outline:4px solid #155ee3;outline-offset:-5px}
 @media(max-width:991px){.team-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.team-column,.team-column:nth-child(even){display:contents;margin:0;transform:none!important}.team-portrait:nth-child(n){margin:0}.team-portrait:nth-child(even){transform:translateY(35px)}}
 @media(max-width:991px){.team-portrait-grid{row-gap:28px}}
 @media(max-width:479px){.team-portrait-grid{grid-template-columns:1fr}.team-portrait:nth-child(even){transform:none}.team-label{width:max-content;max-width:calc(100% - 14px)}}

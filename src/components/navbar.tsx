@@ -9,7 +9,7 @@ export function Navbar() {
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
-    const modulePath = "/hero/glass-navigation.js?v=5";
+    const modulePath = "/hero/glass-navigation.js?v=7";
     import(/* webpackIgnore: true */ modulePath).then(({ mountLiquidNavigation }) => {
       if (cancelled || !host.current) return;
       dispose = mountLiquidNavigation(host.current, (label: string) => {
@@ -35,6 +35,7 @@ export function Navbar() {
     const header = host.current?.closest("header");
     if (!header) return;
     let frame = 0;
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -44,12 +45,26 @@ export function Navbar() {
           const bounds = heading.getBoundingClientRect();
           return bounds.bottom > 20 && bounds.top < 115;
         });
-        header.classList.toggle("nav-scroll-hidden", overlapsHeading);
+        if (overlapsHeading) {
+          if (showTimer) clearTimeout(showTimer);
+          showTimer = undefined;
+          header.classList.add("nav-scroll-hidden");
+        } else if (header.classList.contains("nav-scroll-hidden") && !showTimer) {
+          // Keep the bar tucked away while headings pass quickly underneath it.
+          showTimer = setTimeout(() => {
+            header.classList.remove("nav-scroll-hidden");
+            showTimer = undefined;
+          }, 140);
+        }
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      if (showTimer) clearTimeout(showTimer);
+    };
   }, []);
 
   return (

@@ -34,8 +34,10 @@ export function mountLiquidNavigation(host, onSelect) {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = (a, b, v) => { const z = clamp((v-a)/(b-a), 0, 1); return z*z*(3-2*z); };
   let width = 800, compact = false, selected = 0, xs = [], x = 100, velocity = 0;
-  let radius = 40, size = 180, center = 90, pixelRatio = 1.5;
-  let frameId = 0, last = 0, time = 0, stretch = 0, visible = true, disposed = false, lastPaint = 0;
+  // Keep the refractive pass small: it is only a decorative lens, and the old
+  // 180px software-rendered canvas was being repainted 30 times a second while idle.
+  let radius = 40, size = 96, center = 48, pixelRatio = .8;
+  let frameId = 0, last = 0, time = 0, stretch = 0, visible = true, disposed = false;
   const images = icons.map((paths, i) => {
     const image = new Image();
     image.onload = wake;
@@ -102,8 +104,6 @@ export function mountLiquidNavigation(host, onSelect) {
 
   function frame(ms) {
     frameId=0; if(disposed || !visible || document.hidden)return;
-    if(!media.matches && ms-lastPaint<(Math.abs(velocity)<2 && Math.abs(xs[selected]-x)<.5 ? 80 : 33)){frameId=requestAnimationFrame(frame);return;}
-    lastPaint=ms;
     const dt=Math.min(.04,last?(ms-last)/1000:.016);last=ms;
     if(media.matches) {x=xs[selected];velocity=0;stretch=0;time=0;}
     else {
@@ -113,19 +113,39 @@ export function mountLiquidNavigation(host, onSelect) {
       stretch+=(Math.min(.28,Math.abs(velocity)/2200)-stretch)*(1-Math.exp(-dt*11));
     }
     paintBubble();
-    if(!media.matches)frameId=requestAnimationFrame(frame); else last=0;
+    // Stop painting as soon as the spring settles. The previous loop kept
+    // running forever, even when the page and navigation were idle.
+    if(!media.matches && (Math.abs(xs[selected]-x)>.2 || Math.abs(velocity)>.8 || stretch>.002)) {
+      frameId=requestAnimationFrame(frame);
+    } else {
+      x=xs[selected]; velocity=0; stretch=0; time=0; last=0;
+      if(!media.matches) paintBubble();
+    }
   }
   function wake(){if(!disposed && visible && !document.hidden && !frameId)frameId=requestAnimationFrame(frame);}
-  function pick(i, focus=false) {
-    if(i===selected)return;
-    selected=i;labels(focus);wake();onSelect?.(names[i]);
+  function pick(i, focus=false, navigate=true) {
+    if(i===selected){if(navigate)onSelect?.(names[i]);return;}
+    selected=i;labels(focus);wake();if(navigate)onSelect?.(names[i]);
   }
+  // Follow the section at the upper third of the viewport without triggering navigation.
+  let scrollFrame=0;
+  function syncSection(){
+    scrollFrame=0;
+    const marker=Math.max(120,innerHeight*.3);
+    let active=0;
+    names.forEach((name,i)=>{const section=document.getElementById(name.toLowerCase());if(section && section.getBoundingClientRect().top<=marker)active=i;});
+    if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=names.length-1;
+    pick(active,false,false);
+  }
+  function scheduleSection(){if(!scrollFrame)scrollFrame=requestAnimationFrame(syncSection);}
+  window.addEventListener('scroll',scheduleSection,{passive:true,signal:events.signal});
+  window.addEventListener('resize',scheduleSection,{passive:true,signal:events.signal});
   function resize() {
     width=Math.max(250,host.clientWidth);compact=width<620;radius=compact?27:40;
     xs=names.map((_,i)=>compact?width/names.length*(i+.5):100+i*(width-185)/(names.length-1));
     svg.setAttribute('viewBox',`0 ${compact?50:40} ${width} ${compact?126:140}`);
     host.classList.toggle('liquid-nav--compact',compact);
-    pixelRatio=Math.min(devicePixelRatio||1,1.2);size=Math.round(120*pixelRatio);center=size/2;
+    pixelRatio=Math.min(devicePixelRatio||1,.8);size=Math.round(120*pixelRatio);center=size/2;
     canvas.width=source.width=size;canvas.height=source.height=size;
     x=xs[selected];velocity=0;stretch=0;labels();wake();
   }
@@ -142,6 +162,6 @@ export function mountLiquidNavigation(host, onSelect) {
   media.addEventListener('change',resize);
   const observer=new ResizeObserver(resize);observer.observe(host);
   const intersection=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;if(visible)wake();else{cancelAnimationFrame(frameId);frameId=0;} });
-  intersection.observe(host);resize();
-  return ()=>{disposed=true;cancelAnimationFrame(frameId);events.abort();observer.disconnect();intersection.disconnect();media.removeEventListener('change',resize);images.forEach(image=>image.onload=null);host.replaceChildren();};
+  intersection.observe(host);resize();scheduleSection();
+  return ()=>{disposed=true;cancelAnimationFrame(frameId);cancelAnimationFrame(scrollFrame);events.abort();observer.disconnect();intersection.disconnect();media.removeEventListener('change',resize);images.forEach(image=>image.onload=null);host.replaceChildren();};
 }

@@ -959,8 +959,8 @@ header.reference-nav { position:absolute; top:3.2vw; top:3.2svh; left:3.9%; righ
 .hero-title>img,.reference-nav .home-orb img { object-fit:contain; mix-blend-mode:multiply; border-radius:6px; }
 /* Liquid glass navigation adapted from the supplied animation. */
 .liquid-nav-header { position:fixed; z-index:50; top:4px; left:4%; right:4%; pointer-events:none; }
-.liquid-nav-header { transition:transform .25s ease,opacity .25s ease; }
-.liquid-nav-header.nav-scroll-hidden:not(:focus-within) { transform:translateY(-115%);opacity:0; }
+.liquid-nav-header { transition:transform .18s ease-out,opacity .18s ease-out; will-change:transform; }
+.liquid-nav-header.nav-scroll-hidden:not(:focus-within) { transform:translate3d(0,-115%,0);opacity:0; }
 @media(prefers-reduced-motion:reduce){.liquid-nav-header{transition:none}}
 .liquid-nav-header [role="button"] { pointer-events:auto; }
 .liquid-nav-loading { pointer-events:auto; }
@@ -977,7 +977,7 @@ header.reference-nav { position:absolute; top:3.2vw; top:3.2svh; left:3.9%; righ
 .liquid-nav--compact { height:126px; }
 .liquid-nav--compact text { font-size:11px; font-weight:600; }
 .liquid-nav--compact text { font-size:9px; }
-.liquid-nav-loading { display:flex; justify-content:space-around; align-items:center; margin-top:32px; height:56px; border-radius:99px; background:#f4f5f7; color:#35414e; font-size:14px; }
+.liquid-nav-loading { position:absolute; left:0; right:0; top:32px; display:flex; justify-content:space-around; align-items:center; height:56px; border-radius:99px; background:#f4f5f7; color:#35414e; font-size:14px; }
 @media (min-width:901px) {
  .hero-poster { min-height:max(650px,calc(100svh - 4px)); }
 }
@@ -1005,7 +1005,7 @@ header.reference-nav { position:absolute; top:3.2vw; top:3.2svh; left:3.9%; righ
  .hover-reveal-canvas { top:28%; height:46%; }
  .hero-entrance { top:28%; height:46%; }
  .reference-stats { top:73%; }
- .liquid-nav-loading { font-size:10px; }
+ .liquid-nav-loading { top:22px; font-size:10px; }
 }
 @media (max-width:350px) {
  .liquid-nav--compact text { font-size:10px; }

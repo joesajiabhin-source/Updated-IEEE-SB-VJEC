@@ -27,6 +27,7 @@ export function Team() {
               <article className="team-portrait" key={member.name} style={{order:index}}>
                 {member.image ? <img src={member.image} alt={member.name} loading="lazy" /> : <div className="team-photo-placeholder" aria-hidden="true">{member.name.slice(0, 1)}</div>}
                 <div className="team-label"><h4>{member.name}</h4><p>{member.role}</p></div>
+                {member.profile && <a className="team-profile-link" href={member.profile} aria-label={`View ${member.name}’s coordinator profile`} />}
               </article>
             ))}</div>)}
           </div>
