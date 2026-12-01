@@ -25,8 +25,7 @@ export function Hero() {
         <aside className="reference-stats" aria-label="Student branch in numbers">
           {[['338', 'Members'], ['9', 'Societies'], ['50', 'Events']].map(([number,label]) => <div className="reference-stat" key={label}><strong>{number}<span>+</span></strong><p>{label}</p></div>)}
         </aside>
-        <div className="hero-motto"><span/>Technology <b>/</b> Innovation <b>/</b> Community</div>
-        <img className="campus-sketch" src="/art/campus.png" alt="Blue architectural illustration of Vimal Jyothi Engineering College"/>
+        <img className="campus-sketch" src="/art/campus-panorama.png" alt="Blue illustration of a college campus and its surrounding trees"/>
       </div>
     </section>
   );
