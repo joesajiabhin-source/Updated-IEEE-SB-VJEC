@@ -34,8 +34,9 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function smooth(a,b,v){let z=clamp((v-a)/(b-a),0,1);return z*z*(3-2*z)}
 function base(a){
  a.clearRect(0,0,W,H);
- if(a===k){a.fillStyle='#f8f8fa';a.fillRect(0,0,W,H);}
- a.fillStyle='#080808';a.fill(word);
+ const dark=document.documentElement.classList.contains('dark');
+ if(a===k){a.fillStyle=dark?'#0c1421':'#f8f8fa';a.fillRect(0,0,W,H);}
+ a.fillStyle=dark?'#f1f5fc':'#080808';a.fill(word);
 }
 function artwork(){
  base(k);
@@ -128,8 +129,10 @@ c.addEventListener('keydown',e=>{
 },{signal:events.signal});
 function reduced(){t=0;vx=vy=0;stretch=0;angle=0;wake();}
 media.addEventListener('change',reduced);
+const themeObserver=new MutationObserver(()=>wake());
+themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const observer=new ResizeObserver(resize);observer.observe(c);
 resize();
 if(mountEntrance)disposeEntrance=mountEntrance(c,()=>{entering=false;wake();});
-return ()=>{disposed=true;disposeEntrance?.();artworks.forEach(({image})=>{image.onload=null;image.onerror=null;});cancelAnimationFrame(frameId);clearTimeout(touchTimer);events.abort();observer.disconnect();media.removeEventListener('change',reduced);delete c.dataset.hoverReady;delete c.dataset.artworkState;delete c.dataset.artworkIndex;delete c.dataset.artworkBlend;};
+return ()=>{disposed=true;disposeEntrance?.();artworks.forEach(({image})=>{image.onload=null;image.onerror=null;});cancelAnimationFrame(frameId);clearTimeout(touchTimer);events.abort();observer.disconnect();themeObserver.disconnect();media.removeEventListener('change',reduced);delete c.dataset.hoverReady;delete c.dataset.artworkState;delete c.dataset.artworkIndex;delete c.dataset.artworkBlend;};
 }

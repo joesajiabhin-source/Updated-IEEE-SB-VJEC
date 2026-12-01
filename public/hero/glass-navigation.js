@@ -44,6 +44,13 @@ export function mountLiquidNavigation(host, onSelect) {
     image.src = i === 0 ? '/hero/ieee-diamond.png' : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#24344b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`);
     return image;
   });
+  function updateIconContrast() {
+    const stroke = document.documentElement.classList.contains('dark') ? '#edf4ff' : '#24344b';
+    images.forEach((image, i) => {
+      if (i === 0) return;
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>`);
+    });
+  }
 
   function labels(focus = false) {
     items.innerHTML = names.map((name, i) => `<g role="button" tabindex="0" data-index="${i}" aria-label="${name}" aria-pressed="${i === selected}">
@@ -64,9 +71,10 @@ export function mountLiquidNavigation(host, onSelect) {
     left.style.opacity=String(clamp((a-8-50)/20,0,1));
     host.querySelector('#ln-right').setAttribute('d',`M${x} ${100-r} C${x+r*.6} ${100-r} ${n-18} 72 ${n} 72 H${width-36} Q${width-8} 72 ${width-8} 100 Q${width-8} 128 ${width-36} 128 H${n} C${n-18} 128 ${x+r*.6} ${100+r} ${x} ${100+r} A${r} ${r} 0 0 1 ${x} ${100-r} Z`);
     k.clearRect(0, 0, size, size);
-    k.fillStyle = '#f8f8fa'; k.fillRect(0, 0, size, size);
+    const dark = document.documentElement.classList.contains('dark');
+    k.fillStyle = dark ? '#17263b' : '#f8f8fa'; k.fillRect(0, 0, size, size);
     const rail = k.createLinearGradient(0, center-28*pixelRatio, 0, center+28*pixelRatio);
-    rail.addColorStop(0, '#ffffff'); rail.addColorStop(.5, '#f1f3f7'); rail.addColorStop(1, '#dce1e9');
+    rail.addColorStop(0, dark ? '#263850' : '#ffffff'); rail.addColorStop(.5, dark ? '#1d2d43' : '#f1f3f7'); rail.addColorStop(1, dark ? '#142237' : '#dce1e9');
     k.fillStyle = rail; k.fillRect(0, center-28*pixelRatio, size, 56*pixelRatio);
     const image = images[selected], iconSize = (selected===0?34:27)*pixelRatio;
     if (image.complete && image.naturalWidth) {
@@ -159,9 +167,11 @@ export function mountLiquidNavigation(host, onSelect) {
     }
   },{signal:events.signal});
   document.addEventListener('visibilitychange',()=>{last=0;wake();},{signal:events.signal});
+  const themeObserver = new MutationObserver(() => { updateIconContrast(); paintBubble(); });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   media.addEventListener('change',resize);
   const observer=new ResizeObserver(resize);observer.observe(host);
   const intersection=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;if(visible)wake();else{cancelAnimationFrame(frameId);frameId=0;} });
   intersection.observe(host);resize();scheduleSection();
-  return ()=>{disposed=true;cancelAnimationFrame(frameId);cancelAnimationFrame(scrollFrame);events.abort();observer.disconnect();intersection.disconnect();media.removeEventListener('change',resize);images.forEach(image=>image.onload=null);host.replaceChildren();};
+  return ()=>{disposed=true;cancelAnimationFrame(frameId);cancelAnimationFrame(scrollFrame);events.abort();observer.disconnect();intersection.disconnect();themeObserver.disconnect();media.removeEventListener('change',resize);images.forEach(image=>image.onload=null);host.replaceChildren();};
 }

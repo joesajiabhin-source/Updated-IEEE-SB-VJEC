@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar() {
   const host = useRef<HTMLDivElement>(null);
@@ -9,7 +10,7 @@ export function Navbar() {
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
-    const modulePath = "/hero/glass-navigation.js?v=7";
+    const modulePath = "/hero/glass-navigation.js?v=8";
     import(/* webpackIgnore: true */ modulePath).then(({ mountLiquidNavigation }) => {
       if (cancelled || !host.current) return;
       dispose = mountLiquidNavigation(host.current, (label: string) => {
@@ -68,14 +69,17 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="liquid-nav-header">
-      <nav aria-label="Primary">
-        <div ref={host} className="liquid-nav-host">
-          <div className="liquid-nav-loading" aria-label="Loading navigation">
-            Home <span>Chapters</span><span>Team</span><span>Achievements</span><span>Events</span><span>Contact</span>
+    <>
+      <header className="liquid-nav-header">
+        <nav aria-label="Primary">
+          <div ref={host} className="liquid-nav-host">
+            <div className="liquid-nav-loading" aria-label="Loading navigation">
+              Home <span>Chapters</span><span>Team</span><span>Achievements</span><span>Events</span><span>Contact</span>
+            </div>
           </div>
-        </div>
-      </nav>
-    </header>
+        </nav>
+      </header>
+      <ThemeToggle />
+    </>
   );
 }

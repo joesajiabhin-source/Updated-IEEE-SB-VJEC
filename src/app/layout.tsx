@@ -5,6 +5,7 @@ import "./globals.css";
 import "../../public/team/team.css";
 import "../../public/achievements/board.css";
 import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -65,8 +66,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${grotesk.variable} ${umbral.variable} ${anton.variable} antialiased`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
