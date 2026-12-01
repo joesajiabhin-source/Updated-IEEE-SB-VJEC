@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
-  allowedDevOrigins: ["*.space-z.ai"],
+  allowedDevOrigins: ["127.0.0.1", "*.space-z.ai"],
   devIndicators: false,
 };
 
