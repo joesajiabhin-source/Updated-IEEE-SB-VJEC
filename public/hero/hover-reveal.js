@@ -30,6 +30,7 @@ document.addEventListener('visibilitychange',()=>{last=0;wake();},{signal:events
 const alt=document.createElement('canvas');alt.width=W;alt.height=H;
 const k=alt.getContext('2d',{willReadFrequently:true}),lc=document.createElement('canvas'),q=lc.getContext('2d');
 let radius=134,actual=83.75,t=0,last=0,hover=false,extent=0,stretch=0,angle=0,placed=false,px=500,py=300,x=500,y=300,vx=0,vy=0;
+const trail=[];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function smooth(a,b,v){let z=clamp((v-a)/(b-a),0,1);return z*z*(3-2*z)}
 function base(a){
@@ -55,6 +56,33 @@ function artwork(){
  k.restore();
  c.dataset.artworkIndex=String(ready[index].index+1);
  c.dataset.artworkBlend=blend.toFixed(3);
+}
+// A short, fading liquid ribbon follows the pointer across the wordmark.
+function drawTrail(now){
+ while(trail.length&&now-trail[0].time>1450)trail.shift();
+ if(trail.length<2||media.matches)return;
+ g.save();g.lineCap='round';g.lineJoin='round';
+ for(let i=1;i<trail.length;i++){
+  const a=trail[i-1],b=trail[i],age=Math.max(0,1-(now-b.time)/1450);
+  const width=(5+14*age)*Math.min(1,i/4),dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||1;
+  const nx=-dy/dist,ny=dx/dist;
+  g.globalAlpha=age*.86;
+  g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);
+  g.strokeStyle='#160e10';g.lineWidth=width+5;g.stroke();
+  const amber=g.createLinearGradient(b.x+nx*width,b.y+ny*width,b.x-nx*width,b.y-ny*width);
+  amber.addColorStop(0,'#f75500');amber.addColorStop(.34,'#ffb52a');amber.addColorStop(.6,'#ff6900');amber.addColorStop(1,'#171012');
+  g.strokeStyle=amber;g.lineWidth=width;g.stroke();
+  g.beginPath();g.moveTo(a.x+nx*width*.23,a.y+ny*width*.23);g.lineTo(b.x+nx*width*.23,b.y+ny*width*.23);
+  g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=Math.max(1,width*.16);g.stroke();
+  if(i%5===0){
+   const side=(i%2?1:-1),offset=width*(.8+(i%3)*.4),r=1.5+age*2.5;
+   const sx=b.x+nx*offset*side,sy=b.y+ny*offset*side;
+   const bead=g.createRadialGradient(sx-r*.3,sy-r*.3,0,sx,sy,r);
+   bead.addColorStop(0,'#fff');bead.addColorStop(.35,'#ffbb37');bead.addColorStop(.8,'#ed5900');bead.addColorStop(1,'#2b1712');
+   g.fillStyle=bead;g.beginPath();g.arc(sx,sy,r,0,Math.PI*2);g.fill();
+  }
+ }
+ g.restore();
 }
 function lens(dt,on){
   if(on&&!placed){x=px;y=py;vx=vy=0;placed=true}
@@ -93,7 +121,7 @@ function lens(dt,on){
       const distance=R*(.92+phase*.55), drop=R*(.055+(i%3)*.014)*(1-phase*.35);
       const dx=x+Math.cos(direction)*distance,dy=y+Math.sin(direction)*distance;
       const shine=g.createRadialGradient(dx-drop*.3,dy-drop*.35,drop*.08,dx,dy,drop);
-      shine.addColorStop(0,'rgba(255,255,255,.95)');shine.addColorStop(.38,'rgba(170,212,255,.55)');shine.addColorStop(.82,'rgba(72,124,190,.38)');shine.addColorStop(1,'rgba(255,255,255,.8)');
+      shine.addColorStop(0,'rgba(255,255,255,.95)');shine.addColorStop(.38,'rgba(255,187,57,.8)');shine.addColorStop(.82,'rgba(239,93,0,.7)');shine.addColorStop(1,'rgba(30,20,20,.8)');
       g.globalAlpha=Math.min(1,extent*2)*Math.sin(Math.PI*phase)*.8;
       g.fillStyle=shine;g.beginPath();g.ellipse(dx,dy,drop*(1+.15*Math.sin(t+i)),drop,0,0,Math.PI*2);g.fill();
     }
@@ -111,9 +139,10 @@ function frame(ms){
  actual+=(radius*.625-actual)*(1-Math.exp(-dt*12));
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
  g.setTransform(sx,0,0,sy,ox,oy);if(!entering)base(g);
+ if(!entering)drawTrail(ms);
  if(!entering&&(hover||extent>.012)){artwork();lens(dt,hover);}
  c.dataset.hoverReady='true';
- if(!media.matches&&(hover||extent>.012))frameId=requestAnimationFrame(frame);
+ if(!media.matches&&(hover||extent>.012||trail.length))frameId=requestAnimationFrame(frame);
  else last=0;
 }
 function wake(){if(!disposed&&!frameId)frameId=requestAnimationFrame(frame);}
@@ -122,7 +151,14 @@ function move(e){
  const r=c.getBoundingClientRect();
  px=((e.clientX-r.left)*c.width/r.width-ox)/sx;
  py=((e.clientY-r.top)*c.height/r.height-oy)/sy;
- hover=px>45&&px<940&&py>145&&py<450;wake();
+ const wasHover=hover;
+ hover=px>45&&px<940&&py>145&&py<450;
+ if(hover&&!media.matches){
+  if(!wasHover)trail.length=0;
+  const previous=trail[trail.length-1];
+  if(!previous||Math.hypot(px-previous.x,py-previous.y)>5){trail.push({x:px,y:py,time:performance.now()});if(trail.length>48)trail.shift();}
+ }
+ wake();
 }
 function release(){hover=false;wake();}
 c.addEventListener('pointermove',move,{passive:true,signal:events.signal});
