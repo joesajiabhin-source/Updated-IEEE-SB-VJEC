@@ -1311,3 +1311,7 @@ header.reference-nav { position:absolute; top:3.2vw; top:3.2svh; left:3.9%; righ
 
 /* Keep the panorama edge-to-edge while giving the illustration a lower profile. */
 .hero-poster .campus-sketch{left:0;right:auto;bottom:-7.35vw;width:100%;height:auto;object-fit:contain;mix-blend-mode:normal;opacity:.82;transform:scaleY(.75);transform-origin:center bottom}
+
+/* Hide the page scrollbar without disabling scrolling. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
