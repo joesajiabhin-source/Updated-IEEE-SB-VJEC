@@ -8,7 +8,7 @@ export function Hero() {
     let dispose: (() => void) | undefined;
     let cancelled = false;
     // Glass lens reveals the supplied illustrations with continuous colour dissolves.
-    const modulePath = "/hero/hover-reveal.js?v=artworks-2";
+    const modulePath = "/hero/hover-reveal.js?v=artworks-3";
     const entrancePath = "/hero/entrance.js?v=4";
     Promise.all([import(/* webpackIgnore: true */ modulePath), import(/* webpackIgnore: true */ entrancePath)]).then(([{ mountHero }, { mountEntrance }]) => {
       if (!cancelled && canvas.current) dispose = mountHero(canvas.current, mountEntrance);

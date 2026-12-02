@@ -83,7 +83,23 @@ function lens(dt,on){
     for(let ch=0;ch<3;ch++){let o=(ch-1)*disp;data[at+ch]=clamp(sample(sx+dirX*o,sy+dirY*o,ch)*shade+255*(reflection+reflection2+glint)+rim*(ch===2?13:ch===0?6:0),0,255)}
     data[at+3]=255*(1-smooth(.982,1.025,r))*Math.min(1,extent*2.5);
   }
-  q.putImageData(im,0,0);g.save();g.shadowColor='rgba(20,20,30,.14)';g.shadowBlur=R*.13;g.shadowOffsetY=R*.045;g.drawImage(lc,x0,y0);g.restore();
+  q.putImageData(im,0,0);
+  // Tiny droplets separate from the lens and fade as they drift outward.
+  // Draw only a handful of simple gradients to keep scrolling and hover smooth.
+  if(on&&!media.matches){
+    g.save();
+    for(let i=0;i<5;i++){
+      const phase=(t*.48+i*.21)%1, direction=i*2.4+Math.sin(t*.45+i)*.25;
+      const distance=R*(.92+phase*.55), drop=R*(.055+(i%3)*.014)*(1-phase*.35);
+      const dx=x+Math.cos(direction)*distance,dy=y+Math.sin(direction)*distance;
+      const shine=g.createRadialGradient(dx-drop*.3,dy-drop*.35,drop*.08,dx,dy,drop);
+      shine.addColorStop(0,'rgba(255,255,255,.95)');shine.addColorStop(.38,'rgba(170,212,255,.55)');shine.addColorStop(.82,'rgba(72,124,190,.38)');shine.addColorStop(1,'rgba(255,255,255,.8)');
+      g.globalAlpha=Math.min(1,extent*2)*Math.sin(Math.PI*phase)*.8;
+      g.fillStyle=shine;g.beginPath();g.ellipse(dx,dy,drop*(1+.15*Math.sin(t+i)),drop,0,0,Math.PI*2);g.fill();
+    }
+    g.restore();
+  }
+  g.save();g.shadowColor='rgba(20,20,30,.14)';g.shadowBlur=R*.13;g.shadowOffsetY=R*.045;g.drawImage(lc,x0,y0);g.restore();
 }
 // One shared design grid keeps the supplied word and video aligned
 // with the existing poster at every responsive canvas size.
