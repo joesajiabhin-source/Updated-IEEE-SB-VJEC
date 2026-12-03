@@ -1,0 +1,43 @@
+.team-section{position:relative;overflow:hidden;margin:0;background:#e2eef4;color:#0e1b32;border:2px solid #c6c6c9;padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px) 110px}
+.team-intro{max-width:1200px;margin:0 auto 90px}.team-kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:#3b5790}.team-intro h2{font-size:clamp(45px,7vw,100px);line-height:.98;letter-spacing:-.06em;margin:20px 0 26px;font-weight:800}.team-intro h2 span{color:#5c49c8}.team-intro>p:last-child{max-width:520px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#576a7c}
+.team-group{max-width:1440px;margin:0 auto 100px}.team-group:last-child{margin-bottom:0}.team-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 0 34px;border-bottom:1px solid #b7cbd4;padding-bottom:16px}.team-group-heading h3{font-size:clamp(24px,3vw,40px);letter-spacing:-.04em;margin:0}.team-group-heading span{color:#657a88;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.team-portrait-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}.team-portrait{position:relative;aspect-ratio:4/5;border-radius:28px;background:#cfdee5;overflow:hidden;transform:translateY(var(--team-shift,0px));will-change:transform}.team-portrait:nth-child(4n+1),.team-portrait:nth-child(4n+3){margin-top:clamp(45px,9vw,150px)}.team-portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.team-portrait:hover img{transform:scale(1.045)}.team-photo-placeholder{width:100%;height:100%;display:grid;place-items:center;color:#7794a7;font-size:80px;font-weight:700}.team-label{position:absolute;bottom:14px;left:12px;right:12px;display:flex;align-items:center;gap:7px;width:max-content;max-width:calc(100% - 24px);padding:5px 11px 5px 5px;border-radius:999px;background:#fff;box-shadow:0 5px 20px #1c345522}.team-label h4{margin:0;padding:9px 12px;border-radius:999px;background:#11104e;color:#8bd9ff;font-size:12px;line-height:1.15}.team-label p{margin:0;color:#141c3c;font-size:11px;font-weight:700;line-height:1.2}
+@media(max-width:900px){.team-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.team-portrait:nth-child(n){margin-top:0}.team-portrait:nth-child(3n+2){margin-top:55px}}
+@media(max-width:600px){.team-section{padding:75px 16px}.team-intro{margin-bottom:60px}.team-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team-portrait:nth-child(n){margin-top:0}.team-portrait:nth-child(even){margin-top:35px}.team-portrait{border-radius:20px;aspect-ratio:3/4}.team-label{bottom:8px;left:7px;right:7px;max-width:calc(100% - 14px);display:block;width:auto;padding:7px 9px;border-radius:14px}.team-label h4{background:none;color:#161759;padding:0;font-size:12px}.team-label p{font-size:10px;margin-top:3px}.team-group{margin-bottom:70px}}
+@media(prefers-reduced-motion:reduce){.team-portrait{transform:none;will-change:auto}.team-portrait img{transition:none}.team-portrait:hover img{transform:none}}
+.team-section{isolation:isolate;overflow:clip}
+.team-paths{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.team-paths path{fill:none;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.34;vector-effect:non-scaling-stroke}
+.team-intro,.team-group{position:relative;z-index:1}
+
+/* Reveal each portrait while alternating columns move gently with scrolling. */
+.team-motion-ready .team-portrait{opacity:0;transform:translateY(calc(var(--team-shift,0px) + 50px));transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.team-motion-ready .team-portrait.is-visible{opacity:1;transform:translateY(var(--team-shift,0px));transition:opacity .65s ease,transform .35s ease-out}
+@media(prefers-reduced-motion:reduce){.team-motion-ready .team-portrait{opacity:1;transform:none;transition:none}}
+
+/* Four independent portrait columns, matching the scroll reference. */
+.team-portrait-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,1.32vw,27px);padding-top:clamp(100px,10vw,150px)}
+.team-column{display:grid;gap:clamp(28px,2.2vw,36px);align-content:start;will-change:transform}
+.team-column:nth-child(even){margin-top:40%}
+.team-column .team-portrait:nth-child(n){margin-top:0;transform:none}
+.team-motion-ready .team-column .team-portrait{opacity:0;transform:translateY(50px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.team-motion-ready .team-column .team-portrait.is-visible{opacity:1;transform:translateY(0)}
+.team-label{left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 20px);justify-content:center}
+.team-profile-link{position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer}
+.team-profile-link:focus-visible{outline:4px solid #155ee3;outline-offset:-5px}
+@media(max-width:991px){.team-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.team-column,.team-column:nth-child(even){display:contents;margin:0;transform:none!important}.team-portrait:nth-child(n){margin:0}.team-portrait:nth-child(even){transform:translateY(35px)}}
+@media(max-width:991px){.team-portrait-grid{row-gap:28px}}
+/* Small phones: the two-column committee grid keeps its crop but the names
+   and designations get real type sizes — a directory you can actually read
+   — and the label pill never crowds past the photo's edge. */
+@media(max-width:479px){
+ .team-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .team-portrait:nth-child(even){transform:translateY(26px)}
+ .team-portrait{aspect-ratio:3/4;border-radius:16px}
+ .team-label{width:max-content;max-width:calc(100% - 14px);padding:5px 9px;border-radius:13px}
+ .team-label h4{font-size:12.5px;letter-spacing:.01em}
+ .team-label p{font-size:10.5px;margin-top:3px;line-height:1.25}
+ .team-group{margin-bottom:48px}
+ .team-group-heading span{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){.team-column{transform:none!important;will-change:auto}.team-motion-ready .team-column .team-portrait{opacity:1;transform:none;transition:none}}

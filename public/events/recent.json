@@ -1,0 +1,52 @@
+[
+  {
+    "title": "AIDEXX: Technical Workshops",
+    "description": "The technical workshop programme conducted as part of AIDEXX (Advancing Intelligence, Development, Engagement, Excellence & Exemplary) provided students with opportunities to explore emerging technologies, understand software development practices, and gain exposure to practical applications of computing. Organized by IEEE CIS SBC VJEC across two days (09–10 October 2026), the programme featured an introductory session on IEEE and three parallel technical workshops covering Data Science and Analytics using Python, Artificial Intelligence and Machine Learning, and Git and GitHub.",
+    "date": [
+      "10",
+      "OCT",
+      "2026"
+    ],
+    "image": "images/aidexx.webp"
+  },
+  {
+    "title": "VYORA'26",
+    "description": "IEEE SB VJEC, in collaboration with IEEE CIS SBC VJEC, presents VYORA'26, a two-day celebration of ideas, innovation, technology, and experiences, bringing together students and curious minds at Vimal Jyothi Engineering College. Join us to learn, collaborate, explore, and belong.",
+    "date": [
+      "09",
+      "OCT",
+      "2026"
+    ],
+    "image": "images/vyora26.webp"
+  },
+  {
+    "title": "LayerX: Hands-on Workshop on PCB Designing using KiCad",
+    "description": "IEEE CASS SBC VJEC, in association with Usizo Solutions Pvt. Ltd., presents LayerX, an immersive two-day workshop designed to introduce participants to the complete PCB design workflow using KiCad. Learn schematic design, PCB layout, routing techniques, industry-oriented practices, and gain hands-on experience with one of the most powerful open-source EDA tools.",
+    "date": [
+      "24",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/usizo_solutions.webp"
+  },
+  {
+    "title": "Kargil Vijay Diwas Poster Design Competition",
+    "description": "IEEE SB VJEC organized the Kargil Vijay Diwas Poster Design Competition, providing participants an opportunity to express their creativity and pay tribute to the courage, sacrifice, and patriotism of the brave soldiers who fought in the Kargil War. Participants created meaningful posters based on the theme \"Kargil Victory (Kargil Vijay Diwas)\" to honor our nation's heroes through art.",
+    "date": [
+      "08",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/cargil_26.webp"
+  },
+  {
+    "title": "National Doctors' Day Observation Quiz",
+    "description": "IEEE SB VJEC organized an engaging online quiz as part of National Doctors' Day Observation, celebrating the invaluable contributions of doctors and healthcare professionals. The quiz encouraged participants to test their knowledge through interesting facts and awareness about the medical field while honoring the dedication of healthcare heroes.",
+    "date": [
+      "05",
+      "JUL",
+      "2026"
+    ],
+    "image": "images/quiz_comp_26.webp"
+  }
+]

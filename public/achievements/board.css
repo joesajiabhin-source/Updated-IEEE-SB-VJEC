@@ -1,0 +1,64 @@
+.achievements-section{position:relative;overflow:hidden;min-height:100svh;padding:clamp(80px,8vw,130px) clamp(20px,5vw,72px);border:2px solid #c6c6c9;background:linear-gradient(145deg,#f8f9fc,#eef2fb);color:#171c2b}
+.achievements-intro{max-width:1100px;margin:0 auto 48px;text-align:center}.achievements-intro>p:first-child{font-size:11px;font-weight:800;letter-spacing:.2em;color:#3157a0}.achievements-intro h2{font-size:clamp(38px,5.5vw,76px);line-height:1.05;letter-spacing:-.05em;font-weight:800;margin:18px 0}.achievements-intro h2 span{color:#185ee3}.achievements-intro>p:last-child{color:#67758b;font-size:clamp(15px,1.3vw,18px);line-height:1.6}
+.achievement-page{max-width:1100px;margin:0 auto 90px}.achievement-page:last-child{margin-bottom:0}.achievement-board{display:block;width:100%;height:auto;border:1px solid #e0e3ea;border-radius:24px;background:#f8f7f3;box-shadow:0 20px 55px #5b6b9921;touch-action:pan-y}.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px auto 0}.achievement-entry{border:1px solid #d8e2f1;border-radius:16px;background:#fff;box-shadow:0 5px 18px #5b6b9910}.achievement-entry summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:17px 18px;color:#142444;line-height:1.35}.achievement-entry summary::-webkit-details-marker{display:none}.achievement-entry summary:after{content:'+';margin-left:auto;font-size:24px;color:#225fe2}.achievement-entry[open] summary:after{content:'−'}.achievement-entry summary span{flex:none;color:#1457db;font-weight:800;font-size:12px}.achievement-entry summary strong{font-size:14px}.achievement-entry p{margin:0;padding:0 18px 18px;line-height:1.65;font-size:14px;color:#4e5e76}.achievement-entry img{display:block;max-width:min(100%,340px);max-height:300px;object-fit:contain;margin:0 auto 20px;border-radius:12px}.achievement-entry summary:focus-visible{outline:3px solid #245cda;outline-offset:3px;border-radius:12px}
+@media(max-width:700px){.achievements-section{padding:75px 16px}.achievements-intro{margin-bottom:28px}.achievement-board{border-radius:16px}.achievement-list{grid-template-columns:1fr}.achievement-page{margin-bottom:55px}}
+
+/* Scroll through the three boards while the stage stays within the screen. */
+.achievements-section.achievement-ready{height:300svh;min-height:0;padding:0;overflow:clip;isolation:isolate}
+.achievement-ready .achievement-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(72px,11vh,110px) 18px 22px;overflow:hidden}
+.achievement-ready .achievements-intro{position:relative;z-index:2;flex:none;margin:0 auto 12px}.achievement-ready .achievements-intro>p:first-child{margin:0;font-size:10px}.achievement-ready .achievements-intro h2{font-size:clamp(30px,4vw,56px);margin:8px 0}.achievement-ready .achievements-intro>p:last-child{margin:0;font-size:clamp(12px,1.1vw,16px)}
+.achievement-ready .achievement-pages{position:relative;z-index:1;display:grid;place-items:center;min-height:0;width:100%;flex:1}
+.achievement-ready .achievement-page{grid-area:1/1;position:relative;width:100%;max-width:1100px;margin:0;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s}
+.achievement-ready .achievement-page.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.achievement-ready .achievement-board{width:auto;max-width:100%;max-height:calc(100svh - 220px);aspect-ratio:4/3}
+.achievement-disclosure{position:relative;z-index:3;margin:10px auto 0;max-width:min(600px,95%)}
+.achievement-disclosure>summary{cursor:pointer;list-style:none;border-radius:999px;background:#1459df;color:#fff;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 5px 20px #2358be33}
+.achievement-disclosure>summary span{margin:0 10px 0 0;padding:2px 9px;border-radius:999px;background:#ffffff2b;font-weight:800;letter-spacing:.04em}
+.achievement-disclosure>summary .disclosure-sep{margin:0;padding:0;background:none;opacity:.75;font-weight:800}
+
+.achievement-disclosure>summary strong{font-weight:800}
+.achievement-disclosure>summary::-webkit-details-marker{display:none}.achievement-disclosure>summary:focus-visible{outline:3px solid #142b78;outline-offset:4px}
+.achievement-disclosure>summary::after{content:'▾';margin-left:10px;font-size:12px;transition:transform .25s ease}
+.achievement-disclosure[open]>summary::after{transform:rotate(180deg)}
+.achievement-ready .achievement-list{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(600px,90vw);max-height:40svh;overflow:auto;grid-template-columns:1fr;margin:0;padding:10px;border-radius:18px;background:#eef3fff2;box-shadow:0 12px 40px #20345e40}
+.achievement-ready .achievement-sticky>.chapter-hand-scene{z-index:0;opacity:.48;pointer-events:none}
+.achievement-hands{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.achievement-hands svg{display:block;width:100%;height:100%}
+.achievement-image-credit{font-size:11px!important;color:#6c7991!important;text-align:center}
+.achievement-image-credit a{color:#245bd0}
+@media(max-width:700px){.achievement-ready .achievement-sticky{padding:72px 12px 15px}.achievement-ready .achievement-board{max-height:calc(100svh - 210px);border-radius:16px}.achievement-ready .achievements-intro>p:last-child{max-width:290px}.achievement-ready .achievement-list{max-height:45svh}}
+@media(prefers-reduced-motion:reduce){.achievements-section.achievement-ready{height:auto;overflow:clip;padding:70px 16px}.achievement-ready .achievement-sticky{position:relative;top:auto;height:auto;display:block;padding:0;overflow:visible}.achievement-ready .achievement-pages{display:block}.achievement-ready .achievement-page{display:block;opacity:1;visibility:visible;pointer-events:auto;margin:0 auto 45px;transition:none}.achievement-ready .achievement-board{width:100%;max-height:none}.achievement-ready .achievement-list{position:static;transform:none;width:100%;max-height:none;box-shadow:none}.achievement-ready .achievement-sticky>.chapter-hand-scene{display:none}}
+
+/* The frame and graph-paper board stay still while only the cards change. */
+.achievements-section.achievement-ready{border:0;border-radius:0;background:transparent}
+.achievement-ready .achievement-sticky{border:2px solid #c6c6c9;background:linear-gradient(145deg,#f8f9fc,#eef2fb);padding:clamp(72px,10vh,100px) 18px 60px}
+.achievement-ready .achievement-pages:before{content:'';grid-area:1/1;display:block;width:min(100%,calc(154.8svh - 400px),1100px);aspect-ratio:960/620;border:1px solid #e0e3ea;border-radius:24px;background-color:#f8f7f3;background-image:linear-gradient(#e4e2dd 1px,transparent 1px),linear-gradient(90deg,#e4e2dd 1px,transparent 1px);background-size:3.55% 5.5%;box-shadow:0 20px 55px #5b6b9921}
+.achievement-ready .achievement-page{width:min(100%,calc(154.8svh - 400px),1100px);padding:0}
+.achievement-ready .achievement-board{width:100%;max-width:none;max-height:none;aspect-ratio:960/620;border:0;border-radius:24px;background:transparent;box-shadow:none}
+.achievement-ready .achievement-disclosure{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:90%;margin:0}
+@media(max-width:700px){.achievement-ready .achievement-sticky{padding:72px 12px 54px}.achievement-ready .achievement-pages:before,.achievement-ready .achievement-board{border-radius:16px}.achievement-ready .achievement-page{margin:0}}
+@media(prefers-reduced-motion:reduce){.achievements-section.achievement-ready{border:2px solid #c6c6c9;background:linear-gradient(145deg,#f8f9fc,#eef2fb)}.achievement-ready .achievement-sticky{border:0;background:none;padding:0}.achievement-ready .achievement-pages:before{display:none}.achievement-ready .achievement-page{width:100%}.achievement-ready .achievement-board{background-color:#f8f7f3;background-image:linear-gradient(#e4e2dd 1px,transparent 1px),linear-gradient(90deg,#e4e2dd 1px,transparent 1px);background-size:3.55% 5.5%;border:1px solid #e0e3ea}.achievement-ready .achievement-disclosure{position:relative;top:auto;left:auto;transform:none;margin:10px auto}.achievement-ready .achievement-list{position:static}}
+
+/* Keep the pinned heading below the persistent navigation when it reappears. */
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ .achievement-ready .achievement-sticky{padding-top:135px}
+ .achievement-ready .achievement-pages:before,.achievement-ready .achievement-page{width:min(100%,calc(154.8svh - 490px),1100px)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ .achievement-ready .achievement-sticky{padding-top:125px}
+}
+
+/* Phones: the 960-unit corkboard squeezes to ~350px and its card text turns
+   illegible, and the 300svh scroll-swap makes the section feel empty. Stack
+   the three lists as plain accordions instead — same content, readable. */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ .achievements-section.achievement-ready{height:auto;min-height:0;padding:75px 16px;border:2px solid #c6c6c9;background:linear-gradient(145deg,#f8f9fc,#eef2fb)}
+ .achievement-ready .achievement-sticky{position:relative;top:auto;height:auto;display:block;padding:0;overflow:visible;border:0;background:none}
+ .achievement-ready .achievement-pages{display:block;min-height:0;flex:none}
+ .achievement-ready .achievement-pages:before{display:none}
+ .achievement-ready .achievement-page{display:block;opacity:1;visibility:visible;pointer-events:auto;margin:0 auto 26px;width:100%;max-width:520px;transition:none}
+ .achievement-ready .achievement-board{display:none}
+ .achievement-ready .achievement-disclosure{position:relative;top:auto;left:auto;transform:none;margin:0;width:100%;max-width:520px}
+ .achievement-ready .achievement-list{position:static;transform:none;width:100%;max-height:none;box-shadow:none;margin:0}
+ .achievement-ready .achievement-sticky>.chapter-hand-scene{display:none}
+}
